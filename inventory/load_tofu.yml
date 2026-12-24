@@ -31,5 +31,4 @@
       vars:
         inventory_resolve_container_groups:
           apt_cacher_group: [apt-cache]
-          git_mirror_group: [git-mirror]
           registry_group: [registry]

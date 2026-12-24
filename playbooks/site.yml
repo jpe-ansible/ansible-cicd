@@ -78,7 +78,7 @@
 - name: Configure the baseline of our containers
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: apt_cacher_group:git_mirror_group:registry_group
+    baseline_hosts: apt_cacher_group:registry_group
 
 - name: Deploy the package caches
   hosts: apt_cacher_group
@@ -103,14 +103,3 @@
   tags: registry
   roles:
     - role: jacobpevans.ci.zot_registry
-
-- name: Deploy the Git mirror
-  hosts: git_mirror_group
-  become: true
-  gather_facts: true
-  tags: git_mirror
-  pre_tasks:
-    - name: Load the mirror's password
-      ansible.builtin.import_tasks: tasks/git_mirror_secrets.yml
-  roles:
-    - role: jacobpevans.ci.git_mirror

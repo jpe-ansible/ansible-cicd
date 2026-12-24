@@ -138,7 +138,7 @@
         - Deploy the runners
       run_once: true
 
-- name: Verify the containers of this repository
+- name: Verify the hosts of the caches
   hosts: localhost
   gather_facts: false
   tasks:
@@ -146,9 +146,8 @@
       ansible.builtin.assert:
         that:
           - groups.apt_cacher_group == ['cache-a']
-          - groups.git_mirror_group == ['mirror-a']
           - groups.registry_group == ['registry-a']
-          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'registry-a']
+          - groups.lxc_containers | sort == ['cache-a', 'registry-a']
 
 - name: Verify the values of a cache host
   hosts: apt_cacher_group
@@ -159,17 +158,3 @@
         that:
           - raw_cache_port == 8081
           - not baseline_apt_cache
-
-- name: Verify the values of the Git mirror
-  hosts: git_mirror_group
-  gather_facts: false
-  tasks:
-    - name: Require our accounts, the published proxies and private repositories of two accounts only
-      ansible.builtin.assert:
-        that:
-          - >-
-            git_mirror_installations | selectattr('private_for_all') | map(attribute='owner') | list
-            == ['dryvist', 'JacobPEvans']
-          - git_mirror_installations | length == 3
-          - git_mirror_proxy_sources == ['192.0.2.30']
-          - git_mirror_bao_addr == 'https://openbao.example.test'

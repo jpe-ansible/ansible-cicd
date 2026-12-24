@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.1.2...v0.2.0) (2026-12-24)
+
+
+### Features
+
+* **agent:** qwen-code-local run j-858675ead9819cf8 ([c24eb5a](https://github.com/jpe-ansible/ansible-cicd/commit/c24eb5a965db98d9cc5de8d97835d39cb5ace1d8))
+* **runners:** set the login, paths and image of the runners here ([#7](https://github.com/jpe-ansible/ansible-cicd/issues/7)) ([c24eb5a](https://github.com/jpe-ansible/ansible-cicd/commit/c24eb5a965db98d9cc5de8d97835d39cb5ace1d8))
+
 ## [0.1.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.1.1...v0.1.2) (2026-12-24)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.2.0...v0.3.0) (2026-12-24)
+
+
+### Features
+
+* **runners:** set the values that come from the inventory here ([#9](https://github.com/jpe-ansible/ansible-cicd/issues/9)) ([9b2a572](https://github.com/jpe-ansible/ansible-cicd/commit/9b2a572cd793e2d0e09b58168bc013c33a4983cd))
+
 ## [0.2.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.1.2...v0.2.0) (2026-12-24)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.4.0...v0.5.0) (2026-12-24)
+
+
+### Features
+
+* **git_mirror:** deploy the read-only Git mirror ([#14](https://github.com/jpe-ansible/ansible-cicd/issues/14)) ([d3f0123](https://github.com/jpe-ansible/ansible-cicd/commit/d3f0123dcc038b942fc190d272b5f1ec96546e30))
+
 ## [0.4.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.3.0...v0.4.0) (2026-12-24)
 
 

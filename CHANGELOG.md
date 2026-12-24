@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.3.0...v0.4.0) (2026-12-24)
+
+
+### Features
+
+* deploy the image registry and the package caches ([#12](https://github.com/jpe-ansible/ansible-cicd/issues/12)) ([725cb03](https://github.com/jpe-ansible/ansible-cicd/commit/725cb03cb4b47906815ff2db07e7769fa37d091f))
+
 ## [0.3.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.2.0...v0.3.0) (2026-12-24)
 
 

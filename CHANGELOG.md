@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.1.1...v0.1.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* give the scale sets the image cache address ([#5](https://github.com/jpe-ansible/ansible-cicd/issues/5)) ([abcdd6c](https://github.com/jpe-ansible/ansible-cicd/commit/abcdd6ce7cc4355582ca3321409c90699c01acf5))
+
 ## [0.1.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.1.0...v0.1.1) (2026-12-24)
 
 

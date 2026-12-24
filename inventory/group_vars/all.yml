@@ -5,7 +5,18 @@ openbao_client_version: "2.7.3"
 
 # Our package caches, for every role that hands one to a tool. Each is empty
 # when the published inventory declares no such cache.
-package_cache_registry: "{{ docker_engine_published_registry }}"
+
+# Pull-through image registry as host:port, over plain HTTP: the first container
+# tagged `registry`.
+package_cache_registry: >-
+  {%- set data = hostvars['localhost'].tofu_data -%}
+  {%- set names = [] -%}
+  {%- for name, container in (data.containers | default({}, true)).items()
+      if 'registry' in (container.tags | default([], true)) -%}
+  {%- set _ = names.append(name) -%}
+  {%- endfor -%}
+  {{ names | sort | first ~ '.' ~ data.domain ~ ':' ~ (data.constants.service_ports.registry | default(5000))
+     if names else '' }}
 
 # devpi serves its PyPI mirror under this path, not at the server root.
 package_cache_pypi_url: >-

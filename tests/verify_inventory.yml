@@ -28,9 +28,6 @@
 - name: Verify what the runner roles read
   hosts: docker_vms
   gather_facts: false
-  vars_files:
-    - collection_roles.yml
-    - "{{ platform_roles_dir }}/docker_engine/defaults/main.yml"
   tasks:
     - name: Give each host the sample inventory, as the inputs step does
       ansible.builtin.set_fact:

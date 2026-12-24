@@ -28,7 +28,7 @@ Install the pinned collections and the role in the Nix development shell:
 
 ```sh
 nix develop --command ansible-galaxy collection install -r requirements.yml -p .ansible/collections
-nix develop --command ansible-galaxy role install -r requirements.yml -p .ansible/roles
+nix develop --command ansible-galaxy role install -r requirements.yml
 ```
 
 ## Usage

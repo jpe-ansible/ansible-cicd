@@ -6,11 +6,9 @@
   "containers": {
     "registry-a": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["registry"] },
     "cache-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["apt-cache"] },
-    "mirror-a": { "vmid": 105, "node": "node-a", "ip": "192.0.2.15", "tags": ["git-mirror"] },
     "unrelated": { "vmid": 109, "node": "node-a", "ip": "192.0.2.19", "tags": ["other"] }
   },
   "vms": {},
-  "ingress_hosts": ["192.0.2.30"],
   "docker_vms": {
     "docker-host": { "vmid": 201, "ip": "192.0.2.31", "ansible_connection": "ssh", "tags": ["docker"] },
     "docker-host-540": { "vmid": 202, "ip": "192.0.2.32", "ansible_connection": "ssh", "tags": ["docker"] },

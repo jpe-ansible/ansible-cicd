@@ -74,3 +74,32 @@
     github_runner_bao_addr: "{{ _github_runner_arc_shared_defaults.bao_addr }}"
   roles:
     - role: jacobpevans.ci.github_runner_arc
+
+- name: Configure the baseline of our containers
+  ansible.builtin.import_playbook: jacobpevans.platform.baseline
+  vars:
+    baseline_hosts: apt_cacher_group:registry_group
+
+- name: Deploy the package caches
+  hosts: apt_cacher_group
+  become: true
+  gather_facts: true
+  tags: package_caches
+  roles:
+    - role: jacobpevans.ci.apt_cacher_ng
+      tags: apt_cacher_ng
+    # Before the npm cache, which fetches its Node.js runtime through it.
+    - role: jacobpevans.ci.raw_cache
+      tags: raw_cache
+    - role: jacobpevans.ci.devpi_server
+      tags: devpi_server
+    - role: jacobpevans.ci.verdaccio_cache
+      tags: verdaccio_cache
+
+- name: Deploy the image registry
+  hosts: registry_group
+  become: true
+  gather_facts: true
+  tags: registry
+  roles:
+    - role: jacobpevans.ci.zot_registry

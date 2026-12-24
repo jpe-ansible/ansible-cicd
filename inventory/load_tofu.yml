@@ -1,5 +1,5 @@
 ---
-# Loads the published infrastructure inventory and adds the virtual machines this
+# Loads the published infrastructure inventory and adds the guests this
 # repository works with. Managed hosts never live in the static inventory.
 - name: Load infrastructure inventory
   hosts: localhost
@@ -14,7 +14,7 @@
       ansible.builtin.include_role:
         name: dryvist.homelab.inventory_resolve
       vars:
-        inventory_resolve_required_keys: [constants, containers, docker_vms, domain]
+        inventory_resolve_required_keys: [constants, containers, docker_vms, domain, nodes]
 
     - name: Add the virtual machines this repository works with
       ansible.builtin.include_role:
@@ -23,3 +23,12 @@
       vars:
         inventory_resolve_vm_groups:
           docker_vms: []
+
+    - name: Add the containers this repository works with
+      ansible.builtin.include_role:
+        name: dryvist.homelab.inventory_resolve
+        tasks_from: add_containers
+      vars:
+        inventory_resolve_container_groups:
+          apt_cacher_group: [apt-cache]
+          registry_group: [registry]

@@ -1,0 +1,9 @@
+---
+# A cache host installs its packages from upstream, not through itself.
+baseline_apt_cache: false
+
+systemd_restart_policy_services:
+  - apt-cacher-ng
+
+# The published port, which the firewall opens and the cache addresses name.
+raw_cache_port: "{{ hostvars['localhost'].tofu_data.constants.service_ports.raw_cache }}"

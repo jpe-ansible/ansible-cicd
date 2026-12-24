@@ -45,3 +45,4 @@ vault.yaml
 
 # Generated workflow locks
 .github/workflows/*.lock.yml
+roles/

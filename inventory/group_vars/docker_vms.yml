@@ -67,6 +67,28 @@ github_runner_arc_app_secret_path: apps/github-runner-arc
 github_runner_arc_runner_image: >-
   ghcr.io/jacobpevans/actions-runner:latest@sha256:0c077ff0393d6b17fced6eda2da51ad678528368ece206a53c372f112f596ed6
 
+# --- From the inventory -----------------------------------------------------------
+
+github_runner_openbao_version: "{{ openbao_client_version }}"
+github_runner_name_prefix: "proxmox-runner"
+# The declared memory of the guest; a host that the inventory does not list reports its own.
+github_runner_host_memory_mb: >-
+  {{ (tofu_data | default({})).get('docker_vms', {}).get(inventory_hostname, {}).get('memory_mb')
+  | default(ansible_memtotal_mb | default(0), true) }}
+# The end-to-end tests read this copy of the inventory.
+github_runner_inventory_content: "{{ tofu_data }}"
+github_runner_apt_proxy_url: >-
+  {{ (tofu_data | default({})).get('cache_proxy_urls', {}).get('apt_cache', [])
+     | first | default('', true) }}
+github_runner_pypi_index_url: "{{ package_cache_pypi_index_url }}"
+github_runner_arc_pypi_index_url: "{{ package_cache_pypi_index_url }}"
+github_runner_arc_registry_mirror: "{{ package_cache_registry }}"
+github_runner_arc_app_id: "{{ bao_apps_secrets.github_runner_arc_app_id | default('', true) }}"
+github_runner_arc_installation_id: >-
+  {{ bao_apps_secrets.github_runner_arc_installation_id | default('', true) }}
+github_runner_arc_app_private_key: >-
+  {{ bao_apps_secrets.github_runner_arc_app_private_key | default('', true) }}
+
 # --- Storage --------------------------------------------------------------------
 
 # Docker's data has a disk of its own, by id because kernel names move between

@@ -1,0 +1,6 @@
+---
+# This host runs agents and no runner.
+github_runner_enabled: false
+github_runner_replicas: 0
+# The reviewed host key. The loader pins it for the run.
+ssh_host_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBbQ1w5qPvEEheOlhjr6djZx5QnknmWOIOabN6dtKv7T

@@ -1,0 +1,94 @@
+---
+# The loader gives the runner play its hosts and values, and a run without the
+# runner settings stops.
+#
+# Run (CI does): TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
+#   ansible-playbook tests/verify_inventory.yml
+
+- name: Load the sample inventory
+  ansible.builtin.import_playbook: ../inventory/load_tofu.yml
+
+- name: Verify that a run without settings stops
+  hosts: docker_vms[0]
+  gather_facts: false
+  tasks:
+    - name: Load the inputs without settings
+      block:
+        - name: Run the inputs step
+          ansible.builtin.include_tasks: ../playbooks/tasks/runner_inputs.yml
+      rescue:
+        - name: Record that the run stopped
+          ansible.builtin.set_fact:
+            stopped_without_settings: true
+
+    - name: Require the stop
+      ansible.builtin.assert:
+        that: stopped_without_settings | default(false)
+
+- name: Verify what the runner roles read
+  hosts: docker_vms
+  gather_facts: false
+  vars_files:
+    - collection_roles.yml
+    - "{{ platform_roles_dir }}/docker_engine/defaults/main.yml"
+  tasks:
+    - name: Give each host the sample inventory, as the inputs step does
+      ansible.builtin.set_fact:
+        tofu_data: "{{ hostvars['localhost'].tofu_data }}"
+
+    - name: Set sample settings
+      ansible.builtin.set_fact:
+        openbao_platform_env_doc:
+          OPENBAO_GITHUB_RUNNER_REGISTER_OWNERS: " example-org, example-other "
+          GITHUB_RUNNER_ENTERPRISE_NAME: example-enterprise
+          GITHUB_RUNNER_EXTRA_ORGS: ""
+          GITHUB_RUNNER_REVIEW_ORGS: '[{"org": "example-org", "replicas": 1, "group": "example-group"}]'
+      delegate_to: localhost
+      delegate_facts: true
+      run_once: true
+
+    - name: Require the pools of the settings and the package caches
+      ansible.builtin.assert:
+        that:
+          - github_runner_review_orgs | map(attribute='org') | list == ['example-org']
+          - github_runner_extra_orgs == []
+          - github_runner_register_owners == ['example-org', 'example-other']
+          - github_runner_arc_enterprise_name == 'example-enterprise'
+          - package_cache_registry == 'registry-a.example.test:5000'
+          - package_cache_pypi_index_url == 'http://192.0.2.13:3141/root/pypi/+simple/'
+
+    - name: Require no pool on the execution plane and the agent hosts
+      ansible.builtin.assert:
+        that: hostvars[item].github_runner_replicas | int == 0
+      loop: "{{ github_runner_plane_hosts + ['ai-sandbox-01', 'openhands'] }}"
+      run_once: true
+
+    - name: Require the role to run on the execution plane, where it removes runners
+      ansible.builtin.assert:
+        that: hostvars[item].github_runner_enabled | default(true)
+      loop: "{{ github_runner_plane_hosts }}"
+      run_once: true
+
+    - name: Require unique scale sets that fit the memory of their host
+      ansible.builtin.assert:
+        that:
+          - sets | map(attribute='name') | unique | length == sets | length
+          - sets | map(attribute='release_name') | list == sets | map(attribute='name') | list
+          - sets | map(attribute='group') | difference(['runners-public', 'runners-private']) | length == 0
+          - most | int <= 58 * 1024 ** 3
+          - idle | int <= 18 * 1024 ** 3
+      vars:
+        sets: "{{ github_runner_arc_scale_sets }}"
+        most: >-
+          {%- set sum = namespace(bytes=0) -%}
+          {%- for s in sets -%}
+          {%- set sum.bytes = sum.bytes + s.max_runners * (s.memory_request | replace('i', '') | human_to_bytes) -%}
+          {%- endfor -%}
+          {{ sum.bytes }}
+        idle: >-
+          {%- set sum = namespace(bytes=0) -%}
+          {%- for s in sets -%}
+          {%- set sum.bytes = sum.bytes + s.min_runners * (s.memory_request | replace('i', '') | human_to_bytes) -%}
+          {%- endfor -%}
+          {{ sum.bytes }}
+      when: github_runner_arc_enabled | default(false)

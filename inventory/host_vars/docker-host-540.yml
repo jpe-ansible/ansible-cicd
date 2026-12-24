@@ -35,7 +35,6 @@ github_runner_arc_heavy_labels: "{{ github_runner_labels_common }},{{ github_run
 # Labels and pod size of each lane, shared by its public and private set.
 github_runner_arc_review_lane: &arc_review
   labels: "{{ github_runner_arc_review_labels }}"
-  min_runners: 2
   cpu_request: "250m"
   memory_request: "1536Mi"
   cpu_limit: "1"
@@ -63,6 +62,7 @@ github_runner_arc_scale_sets:
     name: &arc_review_private arc-review-private
     release_name: *arc_review_private
     group: runners-private
+    min_runners: 2
     max_runners: 6
   - <<: *arc_general
     name: &arc_general_public arc-general-public

@@ -11,8 +11,13 @@ collections:
     type: git
     version: v0
 
-  # The Docker role those roles depend on.
+  # The Docker role those roles depend on, and the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
+    type: git
+    version: v0
+
+  # Three roles of the guest baseline.
+  - name: https://github.com/jpe-ansible/ansible-collection-observability.git
     type: git
     version: v0
 
@@ -30,6 +35,10 @@ collections:
     version: "12.2.0"
   - name: community.hashi_vault
     version: "7.1.0"
+
+  # The connection to a container that does not answer over ssh.
+  - name: community.proxmox
+    version: "2.1.0"
 
 roles:
   # The Kubernetes server under the runner scale sets.

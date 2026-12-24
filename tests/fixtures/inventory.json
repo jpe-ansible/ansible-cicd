@@ -1,10 +1,12 @@
 {
   "domain": "example.test",
   "nodes": { "node-a": { "role": "node-a" } },
-  "constants": { "service_ports": { "registry": 5000 }, "syslog_ports": {} },
+  "constants": { "service_ports": { "registry": 5000, "raw_cache": 8081 }, "syslog_ports": {} },
   "cache_proxy_urls": { "pypi_cache": ["http://192.0.2.13:3141"] },
   "containers": {
-    "registry-a": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["registry"] }
+    "registry-a": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["registry"] },
+    "cache-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["apt-cache"] },
+    "unrelated": { "vmid": 109, "node": "node-a", "ip": "192.0.2.19", "tags": ["other"] }
   },
   "vms": {},
   "docker_vms": {

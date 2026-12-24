@@ -137,3 +137,24 @@
         - Load the inventory and the runner settings
         - Deploy the runners
       run_once: true
+
+- name: Verify the hosts of the caches
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Require each tagged container in its group
+      ansible.builtin.assert:
+        that:
+          - groups.apt_cacher_group == ['cache-a']
+          - groups.registry_group == ['registry-a']
+          - groups.lxc_containers | sort == ['cache-a', 'registry-a']
+
+- name: Verify the values of a cache host
+  hosts: apt_cacher_group
+  gather_facts: false
+  tasks:
+    - name: Require the published port and packages from upstream
+      ansible.builtin.assert:
+        that:
+          - raw_cache_port == 8081
+          - not baseline_apt_cache

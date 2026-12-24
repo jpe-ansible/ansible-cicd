@@ -74,7 +74,7 @@ github_runner_name_prefix: "proxmox-runner"
 # The declared memory of the guest; a host that the inventory does not list reports its own.
 github_runner_host_memory_mb: >-
   {{ (tofu_data | default({})).get('docker_vms', {}).get(inventory_hostname, {}).get('memory_mb')
-  | default(ansible_memtotal_mb, true) }}
+  | default(ansible_memtotal_mb | default(0), true) }}
 # The end-to-end tests read this copy of the inventory.
 github_runner_inventory_content: "{{ tofu_data }}"
 github_runner_apt_proxy_url: >-

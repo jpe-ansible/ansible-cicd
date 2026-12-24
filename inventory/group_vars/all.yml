@@ -1,0 +1,16 @@
+---
+# The client that the runner hosts use to keep their short-lived tokens current.
+# renovate: datasource=github-releases depName=openbao/openbao
+openbao_client_version: "2.7.3"
+
+# Our package caches, for every role that hands one to a tool. Each is empty
+# when the published inventory declares no such cache.
+package_cache_registry: "{{ docker_engine_published_registry }}"
+
+# devpi serves its PyPI mirror under this path, not at the server root.
+package_cache_pypi_url: >-
+  {{ (tofu_data | default({})).get('cache_proxy_urls', {}).get('pypi_cache', [])
+     | first | default('', true) }}
+package_cache_pypi_index_url: >-
+  {{ (package_cache_pypi_url | regex_replace('/+$', '') ~ '/root/pypi/+simple/')
+     if package_cache_pypi_url else '' }}

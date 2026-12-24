@@ -1,0 +1,17 @@
+{
+  "domain": "example.test",
+  "nodes": { "node-a": { "role": "node-a" } },
+  "constants": { "service_ports": { "registry": 5000 }, "syslog_ports": {} },
+  "cache_proxy_urls": { "pypi_cache": ["http://192.0.2.13:3141"] },
+  "containers": {
+    "registry-a": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["registry"] }
+  },
+  "vms": {},
+  "docker_vms": {
+    "docker-host": { "vmid": 201, "ip": "192.0.2.31", "ansible_connection": "ssh", "tags": ["docker"] },
+    "docker-host-540": { "vmid": 202, "ip": "192.0.2.32", "ansible_connection": "ssh", "tags": ["docker"] },
+    "iac-platform": { "vmid": 203, "ip": "192.0.2.33", "ansible_connection": "ssh", "tags": ["docker"] },
+    "ai-sandbox-01": { "vmid": 204, "ip": "192.0.2.34", "ansible_connection": "ssh", "tags": ["docker"] },
+    "openhands": { "vmid": 205, "ip": "192.0.2.35", "ansible_connection": "ssh", "tags": ["docker"] }
+  }
+}

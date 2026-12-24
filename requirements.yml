@@ -1,0 +1,38 @@
+---
+# Ansible collections and roles required by this repository.
+collections:
+  # Shared inventory resolution and secret reading.
+  - name: https://github.com/jpe-ansible/homelab-contracts.git#/ansible/
+    type: git
+    version: v5
+
+  # The roles this repository deploys.
+  - name: https://github.com/jpe-ansible/ansible-collection-ci.git
+    type: git
+    version: v0
+
+  # The Docker role those roles depend on.
+  - name: https://github.com/jpe-ansible/ansible-collection-platform.git
+    type: git
+    version: v0
+
+  - name: ansible.posix
+    version: "2.2.2"
+  - name: community.docker
+    version: "5.4.2"
+  - name: community.general
+    version: "14.1.0"
+  - name: kubernetes.core
+    version: "7.0.0"
+
+  # Shared inventory resolution uses S3 and secret-store lookups.
+  - name: amazon.aws
+    version: "12.2.0"
+  - name: community.hashi_vault
+    version: "7.1.0"
+
+roles:
+  # The Kubernetes server under the runner scale sets.
+  # renovate: datasource=galaxy-role depName=xanmanning.k3s
+  - name: xanmanning.k3s
+    version: "v3.6.4"

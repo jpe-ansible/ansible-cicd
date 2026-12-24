@@ -1,0 +1,54 @@
+# ansible-cicd
+
+Deploys the services that build and test our code. This repository holds the playbooks, a thin inventory and our values. The roles come from collections.
+
+## What it deploys
+
+| App | Role | Tag |
+| --- | --- | --- |
+| GitHub Actions runners | `jacobpevans.ci.github_runner` | `github_runner` |
+| Runner scale sets on Kubernetes | `jacobpevans.ci.github_runner_arc` | `github_runner` |
+
+Three tags act only when a run names them:
+
+- `runner_prune_now` prunes the data of Docker.
+- `runner_remove_containers` removes runner containers.
+- `runner_container_audit` lists them.
+
+## Layout
+
+- `playbooks/site.yml`: every play of the group. One app: `--tags <tag>`.
+- `playbooks/tasks/`: gives the hosts the settings that an app needs, and no others.
+- `inventory/`: which guests belong here, and our values in `group_vars/` and `host_vars/`. The loader comes from `homelab-contracts`.
+- `requirements.yml`: the collections, one role and their versions.
+
+## Installation
+
+Install the pinned collections and the role in the Nix development shell:
+
+```sh
+nix develop --command ansible-galaxy collection install -r requirements.yml -p .ansible/collections
+nix develop --command ansible-galaxy role install -r requirements.yml -p .ansible/roles
+```
+
+## Usage
+
+Semaphore runs this repository with one template per app, for example `cicd-github-runner`. For a dry run, start the template with `--check --diff`.
+
+A run reads these environment variables:
+
+- `OPENBAO_APPROLE_GITHUB_RUNNER_ROLE_ID` and `_SECRET_ID`
+- `GITHUB_RUNNER_ENTERPRISE_NAME`
+- `GITHUB_RUNNER_REVIEW_ORGS`, `GITHUB_RUNNER_EXTRA_ORGS` and `OPENBAO_GITHUB_RUNNER_REGISTER_OWNERS`, each only if such pools exist
+- `PROXMOX_SUBDOMAIN`, `PROXMOX_SSH_KEY_PATH`, `TOFU_INVENTORY_PATH`, `TOFU_INVENTORY_S3_URI`
+
+## Change it
+
+Open a pull request against `main`. A change to a role belongs in its collection, a change to a value belongs here.
+
+## Validate
+
+```sh
+nix develop --command env TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
+nix develop --command pre-commit run --all-files
+```

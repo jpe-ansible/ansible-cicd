@@ -1,0 +1,38 @@
+---
+# Gives each runner host the published inventory, and localhost the settings that
+# the runner values read. The run wrapper exports the settings document.
+
+# A value that goes through hostvars twice does not resolve, so this is a fact.
+- name: Give the host the published inventory
+  ansible.builtin.set_fact:
+    tofu_data: "{{ hostvars['localhost'].tofu_data }}"
+  no_log: true
+
+- name: Keep the runner settings of this run
+  ansible.builtin.set_fact:
+    openbao_platform_env_doc: "{{ dict(_names | zip(query('ansible.builtin.env', *_names))) }}"
+  vars:
+    _names:
+      - OPENBAO_APPROLE_GITHUB_RUNNER_ROLE_ID
+      - OPENBAO_APPROLE_GITHUB_RUNNER_SECRET_ID
+      - OPENBAO_GITHUB_RUNNER_REGISTER_OWNERS
+      - GITHUB_RUNNER_ENTERPRISE_NAME
+      - GITHUB_RUNNER_EXTRA_ORGS
+      - GITHUB_RUNNER_REVIEW_ORGS
+  delegate_to: localhost
+  delegate_facts: true
+  run_once: true
+  become: false
+  no_log: true
+
+# An empty setting would remove pools instead of failing, so the run stops here.
+- name: Require the settings that every runner host needs
+  ansible.builtin.assert:
+    that: hostvars['localhost'].openbao_platform_env_doc[item] | length > 0
+    fail_msg: "{{ item }} is empty in the environment of this run."
+    quiet: true
+  loop:
+    - OPENBAO_APPROLE_GITHUB_RUNNER_ROLE_ID
+    - OPENBAO_APPROLE_GITHUB_RUNNER_SECRET_ID
+    - GITHUB_RUNNER_ENTERPRISE_NAME
+  run_once: true

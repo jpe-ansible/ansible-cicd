@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.5.0...v0.5.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **inventory:** take the Git mirror play out until its guest exists ([#16](https://github.com/jpe-ansible/ansible-cicd/issues/16)) ([69a2134](https://github.com/jpe-ansible/ansible-cicd/commit/69a213403ed157a57125e167871b4b81c5999677))
+
 ## [0.5.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.4.0...v0.5.0) (2026-12-24)
 
 

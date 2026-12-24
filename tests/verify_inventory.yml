@@ -69,6 +69,14 @@
     - name: Require unique scale sets that fit the memory of their host
       ansible.builtin.assert:
         that:
+          - sets | map(attribute='name') | sort == expected.keys() | sort
+          - >-
+            sets | map(attribute='labels') | map('split', ',') | map('last') | list
+            == sets | map(attribute='name') | map('extract', expected) | list
+          - no_self_hosted | trim | split == ['arc-review-private', 'arc-review-public']
+          - >-
+            sets | map(attribute='max_runners') | zip(sets | map(attribute='min_runners')) | map('max') | list
+            == sets | map(attribute='max_runners') | list
           - sets | map(attribute='name') | unique | length == sets | length
           - sets | map(attribute='release_name') | list == sets | map(attribute='name') | list
           - sets | map(attribute='group') | difference(['runners-public', 'runners-private']) | length == 0
@@ -76,6 +84,20 @@
           - idle | int <= 18 * 1024 ** 3
       vars:
         sets: "{{ github_runner_arc_scale_sets }}"
+        github_runner_labels_pool: proxmox
+        github_runner_heavy_pool_label: heavy
+        # The last label of a set names its lane.
+        expected:
+          arc-review-public: review
+          arc-review-private: review
+          arc-general-public: proxmox
+          arc-general-private: proxmox
+          arc-heavy-public: heavy
+        # Review pods must not take jobs that ask for any self-hosted runner.
+        no_self_hosted: >-
+          {%- for s in sets | sort(attribute='name') if 'self-hosted' not in s.labels.split(',') -%}
+          {{ s.name }}{{ ' ' }}
+          {%- endfor -%}
         most: >-
           {%- set sum = namespace(bytes=0) -%}
           {%- for s in sets -%}
@@ -89,3 +111,29 @@
           {%- endfor -%}
           {{ sum.bytes }}
       when: github_runner_arc_enabled | default(false)
+
+    - name: Require one host with scale sets and at most one repair slot
+      ansible.builtin.assert:
+        that:
+          - >-
+            groups['docker_vms'] | map('extract', hostvars)
+            | selectattr('github_runner_arc_enabled', 'defined')
+            | selectattr('github_runner_arc_enabled') | map(attribute='inventory_hostname') | list
+            == ['docker-host-540']
+          - >-
+            groups['docker_vms'] | map('extract', hostvars) | selectattr('github_runner_repair_slot', 'defined')
+            | rejectattr('github_runner_repair_slot', 'equalto', 0) | list | length <= 1
+      run_once: true
+
+    # The role runs these three only when a run names them, so both steps must carry the tags.
+    - name: Require the tags of the maintenance runs on both steps
+      ansible.builtin.assert:
+        that: needed | difference(step.tags) | length == 0
+      vars:
+        play: "{{ (lookup('ansible.builtin.file', '../playbooks/site.yml') | from_yaml)[1] }}"
+        step: "{{ play.tasks | selectattr('name', 'equalto', item) | first }}"
+        needed: [runner_prune_now, runner_remove_containers, runner_container_audit]
+      loop:
+        - Load the inventory and the runner settings
+        - Deploy the runners
+      run_once: true

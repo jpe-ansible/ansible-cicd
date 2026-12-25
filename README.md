@@ -11,6 +11,7 @@ Deploys the services that build and test our code. This repository holds the pla
 | Package caches: apt, downloads, PyPI, npm | `jacobpevans.ci.apt_cacher_ng`, `raw_cache`, `devpi_server`, `verdaccio_cache` | `package_caches` |
 | Image registry, a read-only cache | `jacobpevans.ci.zot_registry` | `registry` |
 | OpenTofu command-line tools, on one host | `jacobpevans.ci.opentofu_cli` | `opentofu_cli` |
+| Git mirror of our repositories, and the gate that checks a commit before it is published | `jacobpevans.ci.git_mirror` | `git_mirror` |
 
 Three tags act only when a run names them:
 

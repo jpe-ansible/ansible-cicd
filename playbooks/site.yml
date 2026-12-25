@@ -103,3 +103,13 @@
   tags: registry
   roles:
     - role: jacobpevans.ci.zot_registry
+
+# OpenTofu runs that need the local network start on this host. The role installs
+# the tools and no credential.
+- name: Install the OpenTofu command-line tools
+  hosts: iac-platform
+  become: true
+  gather_facts: false
+  tags: opentofu_cli
+  roles:
+    - role: jacobpevans.ci.opentofu_cli

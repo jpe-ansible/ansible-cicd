@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.5.1...v0.6.0) (2026-12-25)
+
+
+### Features
+
+* **opentofu_cli:** install the OpenTofu tools from this repository ([#18](https://github.com/jpe-ansible/ansible-cicd/issues/18)) ([70bc2f4](https://github.com/jpe-ansible/ansible-cicd/commit/70bc2f46750d5312ffa08afd584d48da8775012d))
+
 ## [0.5.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.5.0...v0.5.1) (2026-12-24)
 
 

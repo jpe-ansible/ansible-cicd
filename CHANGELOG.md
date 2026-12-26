@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.6.1...v0.7.0) (2026-12-26)
+
+
+### Features
+
+* **git_mirror:** deploy the Git mirror and the gate for finished commits ([#23](https://github.com/jpe-ansible/ansible-cicd/issues/23)) ([a87c3fc](https://github.com/jpe-ansible/ansible-cicd/commit/a87c3fc49a9483dec4a620159d9cd5bf086a0b7d))
+
 ## [0.6.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.6.0...v0.6.1) (2026-12-26)
 
 

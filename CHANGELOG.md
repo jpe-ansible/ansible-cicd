@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.7.1...v0.7.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **git_mirror:** probe a repository that the mirror holds ([#27](https://github.com/jpe-ansible/ansible-cicd/issues/27)) ([032aef5](https://github.com/jpe-ansible/ansible-cicd/commit/032aef55961e35ec486015c0cbcd4b88d30f4896))
+
 ## [0.7.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.7.0...v0.7.1) (2026-12-26)
 
 

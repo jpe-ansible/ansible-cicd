@@ -131,8 +131,14 @@
       notify: Reload systemd after installing the Nexus mount guard
     - name: Load the Nexus mount guard before starting Nexus
       ansible.builtin.meta: flush_handlers
-  roles:
-    - role: cloudkrafter.nexus.nexus_oss
+  tasks:
+    - name: Configure Nexus Repository
+      ansible.builtin.include_role:
+        name: cloudkrafter.nexus.nexus_oss
+        apply:
+          no_log: true
+          tags: [nexus]
+      tags: [nexus]
   handlers:
     - name: Reload systemd after installing the Nexus mount guard
       ansible.builtin.systemd_service:

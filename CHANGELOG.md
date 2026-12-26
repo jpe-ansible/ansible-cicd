@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.7.0...v0.7.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **git_mirror:** leave the firewall to the network ([#25](https://github.com/jpe-ansible/ansible-cicd/issues/25)) ([bb45857](https://github.com/jpe-ansible/ansible-cicd/commit/bb458573c3e4bdeb325e2e0f44f03ef7f981eca9))
+
 ## [0.7.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.6.1...v0.7.0) (2026-12-26)
 
 

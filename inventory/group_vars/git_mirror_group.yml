@@ -18,6 +18,8 @@ git_mirror_bao_role_id: "{{ lookup('ansible.builtin.env', 'OPENBAO_APPROLE_GIT_M
 git_mirror_bao_secret_id: "{{ lookup('ansible.builtin.env', 'OPENBAO_APPROLE_GIT_MIRROR_SECRET_ID') }}"
 git_mirror_all_password: "{{ bao_apps_secrets.all_password }}"
 git_mirror_proxy_sources: "{{ hostvars['localhost'].tofu_data.ingress_hosts }}"
+# The network firewall admits only the declared sources, so the guest runs none of its own.
+git_mirror_firewall_enabled: false
 
 # Repositories whose commits the gate checks and publishes. Each one has a token set of its own.
 git_mirror_gate_repositories:

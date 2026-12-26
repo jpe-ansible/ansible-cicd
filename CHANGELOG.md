@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.6.0...v0.6.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **package-cache:** restart the cache web server on failure ([#21](https://github.com/jpe-ansible/ansible-cicd/issues/21)) ([da2ec87](https://github.com/jpe-ansible/ansible-cicd/commit/da2ec87f523c86a7116edbc71abdca6781760da0))
+
 ## [0.6.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.5.1...v0.6.0) (2026-12-25)
 
 

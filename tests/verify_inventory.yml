@@ -174,4 +174,6 @@
           - git_mirror_proxy_sources == ['192.0.2.30']
           - git_mirror_bao_addr == 'https://openbao.example.test'
           - git_mirror_gate_sources == ['192.0.2.0/24']
+          - git_mirror_gate_repositories | length == 4
+          - git_mirror_gate_repositories | reject('match', 'jpe-ansible/ansible-collection-') | list == []
           - git_mirror_gate_rules_path == 'int/data/git-gate/main/ro'

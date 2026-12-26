@@ -68,12 +68,12 @@ github_runner_arc_scale_sets:
     name: &arc_general_public arc-general-public
     release_name: *arc_general_public
     group: runners-public
-    max_runners: 5
+    max_runners: 3
   - <<: *arc_general
     name: &arc_general_private arc-general-private
     release_name: *arc_general_private
     group: runners-private
-    max_runners: 2
+    max_runners: 4
   - name: &arc_heavy_public arc-heavy-public
     release_name: *arc_heavy_public
     group: runners-public

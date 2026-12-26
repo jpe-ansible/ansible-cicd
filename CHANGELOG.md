@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.7.2...v0.8.0) (2026-12-26)
+
+
+### Features
+
+* **runners:** give private repositories two more places ([#30](https://github.com/jpe-ansible/ansible-cicd/issues/30)) ([bb99cda](https://github.com/jpe-ansible/ansible-cicd/commit/bb99cdae30daa2b2a1ccae2a0a0969b871b84166))
+
 ## [0.7.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.7.1...v0.7.2) (2026-12-26)
 
 

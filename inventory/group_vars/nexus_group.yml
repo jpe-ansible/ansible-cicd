@@ -1,0 +1,8 @@
+---
+nexus_version: "3.99.2-01"
+nexus_admin_password: "{{ bao_apps_secrets.admin_password }}"
+nexus_anonymous_access: true
+nexus_blobstores:
+  - name: default
+    type: file
+    path: /var/nexus/blobs

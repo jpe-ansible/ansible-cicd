@@ -78,7 +78,7 @@
 - name: Configure the baseline of our containers
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: apt_cacher_group:git_mirror_group:registry_group
+    baseline_hosts: apt_cacher_group:git_mirror_group:nexus_group:registry_group
 
 - name: Deploy the package caches
   hosts: apt_cacher_group
@@ -103,6 +103,17 @@
   tags: registry
   roles:
     - role: jacobpevans.ci.zot_registry
+
+- name: Deploy Nexus package proxies
+  hosts: nexus_group
+  become: true
+  gather_facts: true
+  tags: nexus
+  pre_tasks:
+    - name: Load the Nexus admin password
+      ansible.builtin.import_tasks: tasks/nexus_secrets.yml
+  roles:
+    - role: cloudkrafter.nexus.nexus_oss
 
 # OpenTofu runs that need the local network start on this host. The role installs
 # the tools and no credential.

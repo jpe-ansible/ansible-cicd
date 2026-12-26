@@ -53,6 +53,10 @@
           - github_runner_arc_enterprise_name == 'example-enterprise'
           - package_cache_registry == 'registry-a.example.test:5000'
           - package_cache_pypi_index_url == 'http://192.0.2.13:3141/root/pypi/+simple/'
+          - package_cache_galaxy_url == 'http://nexus-a.example.test:8081/repository/ansiblegalaxy-proxy/'
+          - >-
+            package_cache_opentofu_registry_url ==
+            'http://nexus-a.example.test:8081/repository/opentofu-registry-proxy/'
 
     - name: Require no pool on the execution plane and the agent hosts
       ansible.builtin.assert:
@@ -147,8 +151,9 @@
         that:
           - groups.apt_cacher_group == ['cache-a']
           - groups.git_mirror_group == ['mirror-a']
+          - groups.nexus_group == ['nexus-a']
           - groups.registry_group == ['registry-a']
-          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'registry-a']
+          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'nexus-a', 'registry-a']
 
 - name: Verify the values of a cache host
   hosts: apt_cacher_group

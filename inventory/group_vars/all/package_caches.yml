@@ -1,0 +1,22 @@
+---
+# Client URLs for the proxies owned by the Nexus guest. Each is empty until
+# the published inventory includes a container tagged nexus.
+package_cache_galaxy_url: >-
+  {%- set data = hostvars['localhost'].tofu_data | default({}, true) -%}
+  {%- set names = [] -%}
+  {%- for name, container in (data.containers | default({}, true)).items()
+      if 'nexus' in (container.tags | default([], true)) -%}
+  {%- set _ = names.append(name) -%}
+  {%- endfor -%}
+  {{ 'http://' ~ (names | sort | first) ~ '.' ~ data.domain ~ ':8081/repository/ansiblegalaxy-proxy/'
+     if names else '' }}
+
+package_cache_opentofu_registry_url: >-
+  {%- set data = hostvars['localhost'].tofu_data | default({}, true) -%}
+  {%- set names = [] -%}
+  {%- for name, container in (data.containers | default({}, true)).items()
+      if 'nexus' in (container.tags | default([], true)) -%}
+  {%- set _ = names.append(name) -%}
+  {%- endfor -%}
+  {{ 'http://' ~ (names | sort | first) ~ '.' ~ data.domain ~ ':8081/repository/opentofu-registry-proxy/'
+     if names else '' }}

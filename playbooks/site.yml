@@ -112,8 +112,31 @@
   pre_tasks:
     - name: Load the Nexus admin password
       ansible.builtin.import_tasks: tasks/nexus_secrets.yml
+    - name: Create the Nexus systemd drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/nexus.service.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+    - name: Require the blob-store mount before Nexus starts
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nexus.service.d/blob-store.conf
+        content: |
+          [Unit]
+          ConditionPathIsMountPoint=/var/nexus/blobs
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload systemd after installing the Nexus mount guard
+    - name: Load the Nexus mount guard before starting Nexus
+      ansible.builtin.meta: flush_handlers
   roles:
     - role: cloudkrafter.nexus.nexus_oss
+  handlers:
+    - name: Reload systemd after installing the Nexus mount guard
+      ansible.builtin.systemd_service:
+        daemon_reload: true
 
 # OpenTofu runs that need the local network start on this host. The role installs
 # the tools and no credential.
@@ -122,6 +145,23 @@
   become: true
   gather_facts: false
   tags: opentofu_cli
+  pre_tasks:
+    - name: Read the OpenTofu account home directory
+      ansible.builtin.setup:
+        filter: ansible_user_dir
+      become: false
+    - name: Configure the OpenTofu provider registry
+      ansible.builtin.copy:
+        dest: "{{ ansible_user_dir }}/.tofurc"
+        content: |
+          host "registry.opentofu.org" {
+            services = {
+              "providers.v1" = "{{ package_cache_opentofu_registry_url }}"
+            }
+          }
+        mode: "0600"
+      become: false
+      when: package_cache_opentofu_registry_url | length > 0
   roles:
     - role: jacobpevans.ci.opentofu_cli
 

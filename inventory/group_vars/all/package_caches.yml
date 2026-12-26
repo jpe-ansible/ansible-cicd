@@ -1,22 +1,14 @@
 ---
-# Client URLs for the proxies owned by the Nexus guest. Each is empty until
-# the published inventory includes a container tagged nexus.
+# Client URLs for the Nexus proxies. Both are empty until the ingress route is published.
 package_cache_galaxy_url: >-
   {%- set data = hostvars['localhost'].tofu_data | default({}, true) -%}
-  {%- set names = [] -%}
-  {%- for name, container in (data.containers | default({}, true)).items()
-      if 'nexus' in (container.tags | default([], true)) -%}
-  {%- set _ = names.append(name) -%}
-  {%- endfor -%}
-  {{ 'http://' ~ (names | sort | first) ~ '.' ~ data.domain ~ ':8081/repository/ansiblegalaxy-proxy/'
-     if names else '' }}
+  {%- set routes = data.ingress | default([], true)
+      | selectattr('name', 'equalto', 'nexus-package-cache') | list -%}
+  {{ 'https://' ~ routes[0].hostname ~ '.' ~ data.domain ~ '/repository/ansiblegalaxy-proxy/' if routes else '' }}
 
 package_cache_opentofu_registry_url: >-
   {%- set data = hostvars['localhost'].tofu_data | default({}, true) -%}
-  {%- set names = [] -%}
-  {%- for name, container in (data.containers | default({}, true)).items()
-      if 'nexus' in (container.tags | default([], true)) -%}
-  {%- set _ = names.append(name) -%}
-  {%- endfor -%}
-  {{ 'http://' ~ (names | sort | first) ~ '.' ~ data.domain ~ ':8081/repository/opentofu-registry-proxy/'
-     if names else '' }}
+  {%- set routes = data.ingress | default([], true)
+      | selectattr('name', 'equalto', 'nexus-package-cache') | list -%}
+  {{ 'https://' ~ routes[0].hostname ~ '.' ~ data.domain
+      ~ '/repository/opentofu-registry-proxy/v1/providers/' if routes else '' }}

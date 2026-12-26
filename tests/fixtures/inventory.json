@@ -1,6 +1,7 @@
 {
   "domain": "example.test",
   "nodes": { "node-a": { "role": "node-a" } },
+  "ingress": [{ "name": "nexus-package-cache", "hostname": "nexus-package-cache", "group": "biz", "port": 8081, "ip": "", "sso": false, "public": false, "ui": true, "scheme": "http" }],
   "constants": { "service_ports": { "registry": 5000, "raw_cache": 8081 }, "syslog_ports": {} },
   "cache_proxy_urls": { "pypi_cache": ["http://192.0.2.13:3141"] },
   "containers": {

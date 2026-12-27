@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.9.1...v0.9.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **runners:** allow more file watch instances on the scale set hosts ([#39](https://github.com/jpe-ansible/ansible-cicd/issues/39)) ([51cbb33](https://github.com/jpe-ansible/ansible-cicd/commit/51cbb330247921c56ecb1a84e078757ceefe68f4))
+
 ## [0.9.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.9.0...v0.9.1) (2026-12-27)
 
 

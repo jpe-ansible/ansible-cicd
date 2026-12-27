@@ -1,0 +1,11 @@
+---
+# renovate: datasource=maven depName=org.sonatype.nexus:nexus-public
+nexus_version: "3.99.2-01"
+nexus_admin_password: "{{ bao_apps_secrets.admin_password }}"
+nexus_anonymous_access: true
+# The operator accepted these terms on 2026-12-26.
+nexus_accept_community_eula: true
+nexus_blobstores:
+  - name: default
+    type: file
+    path: /var/nexus/blobs

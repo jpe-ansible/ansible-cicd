@@ -9,6 +9,7 @@ Deploys the services that build and test our code. This repository holds the pla
 | GitHub Actions runners | `jacobpevans.ci.github_runner` | `github_runner` |
 | Runner scale sets on Kubernetes | `jacobpevans.ci.github_runner_arc` | `github_runner` |
 | Package caches: apt, downloads, PyPI, npm | `jacobpevans.ci.apt_cacher_ng`, `raw_cache`, `devpi_server`, `verdaccio_cache` | `package_caches` |
+| Nexus Repository Community Edition | `cloudkrafter.nexus.nexus_oss` | `nexus` |
 | Image registry, a read-only cache | `jacobpevans.ci.zot_registry` | `registry` |
 | OpenTofu command-line tools, on one host | `jacobpevans.ci.opentofu_cli` | `opentofu_cli` |
 | Git mirror of our repositories, and the gate that checks a commit before it is published | `jacobpevans.ci.git_mirror` | `git_mirror` |
@@ -43,6 +44,7 @@ A run reads these environment variables:
 
 - `OPENBAO_APPROLE_GITHUB_RUNNER_ROLE_ID` and `_SECRET_ID`
 - `OPENBAO_APPROLE_GIT_MIRROR_ROLE_ID` and `_SECRET_ID`, `OPENBAO_APPROLE_GIT_GATE_ROLE_ID` and `_SECRET_ID`
+- `APPS_VAULT_ROLE_ID` and `APPS_VAULT_SECRET_ID` for Nexus administration
 - `GITHUB_RUNNER_ENTERPRISE_NAME`
 - `GITHUB_RUNNER_REVIEW_ORGS`, `GITHUB_RUNNER_EXTRA_ORGS` and `OPENBAO_GITHUB_RUNNER_REGISTER_OWNERS`, each only if such pools exist
 - `PROXMOX_SUBDOMAIN`, `PROXMOX_SSH_KEY_PATH`, `TOFU_INVENTORY_PATH`, `TOFU_INVENTORY_S3_URI`

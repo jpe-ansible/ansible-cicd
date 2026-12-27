@@ -53,6 +53,10 @@
           - github_runner_arc_enterprise_name == 'example-enterprise'
           - package_cache_registry == 'registry-a.example.test:5000'
           - package_cache_pypi_index_url == 'http://192.0.2.13:3141/root/pypi/+simple/'
+          - package_cache_galaxy_url == 'https://nexus-package-cache.example.test/repository/ansiblegalaxy-proxy/'
+          - >-
+            package_cache_opentofu_registry_url ==
+            'https://nexus-package-cache.example.test/repository/opentofu-registry-proxy/v1/providers/'
 
     - name: Require no pool on the execution plane and the agent hosts
       ansible.builtin.assert:
@@ -147,8 +151,9 @@
         that:
           - groups.apt_cacher_group == ['cache-a']
           - groups.git_mirror_group == ['mirror-a']
+          - groups.nexus_group == ['nexus-a']
           - groups.registry_group == ['registry-a']
-          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'registry-a']
+          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'nexus-a', 'registry-a']
 
 - name: Verify the values of a cache host
   hosts: apt_cacher_group
@@ -177,3 +182,19 @@
           - git_mirror_gate_repositories | length == 4
           - git_mirror_gate_repositories | reject('match', 'jpe-ansible/ansible-collection-') | list == []
           - git_mirror_gate_rules_path == 'int/data/git-gate/main/ro'
+
+- name: Verify Nexus cache URLs are empty without the ingress route
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Set an inventory without the Nexus route
+      ansible.builtin.set_fact:
+        tofu_data:
+          domain: example.test
+          ingress: []
+
+    - name: Require both Nexus cache URLs to be empty
+      ansible.builtin.assert:
+        that:
+          - package_cache_galaxy_url == ''
+          - package_cache_opentofu_registry_url == ''

@@ -56,8 +56,6 @@ github_runner_subdomain: "{{ lookup('env', 'PROXMOX_SUBDOMAIN') }}"
 github_runner_bao_addr: "https://openbao.{{ github_runner_subdomain }}"
 github_runner_token_path: github-admin/token/runner-register-dryvist
 github_runner_registration_token_path_prefix: github-admin/token/runner-register
-# The end-to-end tests read two fields of this path.
-github_runner_e2e_secret_path: apps/splunk
 github_runner_arc_app_secret_path: apps/github-runner-arc
 
 # --- Image of the scale sets ----------------------------------------------------

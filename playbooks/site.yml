@@ -72,6 +72,13 @@
     github_runner_token_env_file: "{{ _github_runner_arc_shared_defaults.token_env_file }}"
     github_runner_apt_proxy_url: "{{ _github_runner_arc_shared_defaults.apt_proxy_url }}"
     github_runner_bao_addr: "{{ _github_runner_arc_shared_defaults.bao_addr }}"
+  pre_tasks:
+    # Every pod and every test container that runs systemd takes some of root's instances.
+    - name: Allow enough file watch instances for the pods and their test containers
+      ansible.posix.sysctl:
+        name: fs.inotify.max_user_instances
+        value: "1024"
+        sysctl_file: /etc/sysctl.d/60-github-runner.conf
   roles:
     - role: jacobpevans.ci.github_runner_arc
 

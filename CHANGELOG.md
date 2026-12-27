@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.8.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.8.0...v0.8.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** take release 0.22.6 of the CI collection ([#32](https://github.com/jpe-ansible/ansible-cicd/issues/32)) ([6583d1b](https://github.com/jpe-ansible/ansible-cicd/commit/6583d1bfa69827496cc39d3cc6386fd6e2c9ffa2))
+
+## [0.8.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.7.2...v0.8.0) (2026-12-26)
+
+
+### Features
+
+* **runners:** give private repositories two more places ([#30](https://github.com/jpe-ansible/ansible-cicd/issues/30)) ([bb99cda](https://github.com/jpe-ansible/ansible-cicd/commit/bb99cdae30daa2b2a1ccae2a0a0969b871b84166))
+
+## [0.7.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.7.1...v0.7.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **git_mirror:** probe a repository that the mirror holds ([#27](https://github.com/jpe-ansible/ansible-cicd/issues/27)) ([032aef5](https://github.com/jpe-ansible/ansible-cicd/commit/032aef55961e35ec486015c0cbcd4b88d30f4896))
+
+## [0.7.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.7.0...v0.7.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **git_mirror:** leave the firewall to the network ([#25](https://github.com/jpe-ansible/ansible-cicd/issues/25)) ([bb45857](https://github.com/jpe-ansible/ansible-cicd/commit/bb458573c3e4bdeb325e2e0f44f03ef7f981eca9))
+
 ## [0.7.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.6.1...v0.7.0) (2026-12-26)
 
 

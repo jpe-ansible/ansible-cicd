@@ -175,7 +175,7 @@
           - >-
             git_mirror_installations | selectattr('private_for_all') | map(attribute='owner') | list
             == ['dryvist', 'JacobPEvans']
-          - git_mirror_installations | length == 3
+          - git_mirror_installations | length == 2
           - git_mirror_proxy_sources == ['192.0.2.30']
           - git_mirror_bao_addr == 'https://openbao.example.test'
           - git_mirror_gate_sources == ['192.0.2.0/24']

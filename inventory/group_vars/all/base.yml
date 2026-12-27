@@ -1,7 +1,7 @@
 ---
 # The client that the runner hosts use to keep their short-lived tokens current.
 # renovate: datasource=github-releases depName=openbao/openbao
-openbao_client_version: "2.7.3"
+openbao_client_version: "2.7.4"
 
 # Our package caches, for every role that hands one to a tool. Each is empty
 # when the published inventory declares no such cache.

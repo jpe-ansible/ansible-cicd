@@ -175,6 +175,8 @@
   hosts: git_mirror_group
   become: true
   gather_facts: true
+  # A run that fails halfway still restarts the services whose files it changed.
+  force_handlers: true
   tags: git_mirror
   pre_tasks:
     - name: Load the mirror's password

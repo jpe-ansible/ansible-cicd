@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.9.0...v0.9.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **docker_vms:** stop reading the e2e test path ([#37](https://github.com/jpe-ansible/ansible-cicd/issues/37)) ([c7507c7](https://github.com/jpe-ansible/ansible-cicd/commit/c7507c76fe7c3ea85c800479a15805c53ec4dfdf))
+
 ## [0.9.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.8.1...v0.9.0) (2026-12-27)
 
 

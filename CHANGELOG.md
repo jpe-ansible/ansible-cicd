@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.8.1...v0.9.0) (2026-12-27)
+
+
+### Features
+
+* install Nexus package cache service ([#29](https://github.com/jpe-ansible/ansible-cicd/issues/29)) ([b860a35](https://github.com/jpe-ansible/ansible-cicd/commit/b860a355b86730379fdcd79fe9cf1f6eed910a7d))
+
 ## [0.8.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.8.0...v0.8.1) (2026-12-26)
 
 

@@ -151,9 +151,8 @@
         that:
           - groups.apt_cacher_group == ['cache-a']
           - groups.git_mirror_group == ['mirror-a']
-          - groups.nexus_group == ['nexus-a']
           - groups.registry_group == ['registry-a']
-          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'nexus-a', 'registry-a']
+          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'registry-a']
 
 - name: Verify the values of a cache host
   hosts: apt_cacher_group

@@ -32,5 +32,4 @@
         inventory_resolve_container_groups:
           apt_cacher_group: [apt-cache]
           git_mirror_group: [git-mirror]
-          nexus_group: [nexus]
           registry_group: [registry]

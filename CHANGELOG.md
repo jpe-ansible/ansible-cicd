@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.3](https://github.com/jpe-ansible/ansible-cicd/compare/v0.9.2...v0.9.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **inventory:** ask only for the container groups that are published ([#41](https://github.com/jpe-ansible/ansible-cicd/issues/41)) ([58c5de6](https://github.com/jpe-ansible/ansible-cicd/commit/58c5de69448b3ab89976e900f3aaeb639d643154))
+
 ## [0.9.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.9.1...v0.9.2) (2026-12-27)
 
 

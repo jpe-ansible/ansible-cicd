@@ -151,8 +151,9 @@
         that:
           - groups.apt_cacher_group == ['cache-a']
           - groups.git_mirror_group == ['mirror-a']
+          - groups.nexus_group == ['nexus-a']
           - groups.registry_group == ['registry-a']
-          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'registry-a']
+          - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'nexus-a', 'registry-a']
 
 - name: Verify the values of a cache host
   hosts: apt_cacher_group
@@ -163,6 +164,17 @@
         that:
           - raw_cache_port == 8081
           - not baseline_apt_cache
+
+- name: Verify the values of the Nexus guest
+  hosts: nexus_group
+  gather_facts: false
+  tasks:
+    - name: Require packages from upstream and logs over the standard frontend port
+      ansible.builtin.assert:
+        that:
+          - not baseline_apt_cache
+          - syslog_forwarder_protocol == 'udp'
+          - syslog_forwarder_target_port == 517
 
 - name: Verify the values of the Git mirror
   hosts: git_mirror_group

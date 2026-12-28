@@ -1,4 +1,11 @@
 ---
+# The guest reaches its package sources only over HTTPS, not the apt cache.
+baseline_apt_cache: false
+
+# The guest reaches the log collector only over UDP and on the standard frontend port.
+syslog_forwarder_protocol: udp
+syslog_forwarder_target_port: "{{ hostvars['localhost'].tofu_data.constants.syslog_port_map.linux.standard }}"
+
 # renovate: datasource=maven depName=org.sonatype.nexus:nexus-public
 nexus_version: "3.99.2-01"
 nexus_admin_password: "{{ bao_apps_secrets.admin_password }}"

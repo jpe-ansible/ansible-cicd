@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.9.4...v0.10.0) (2026-12-28)
+
+
+### Features
+
+* **nexus:** deploy the package cache guest ([#45](https://github.com/jpe-ansible/ansible-cicd/issues/45)) ([a303b0e](https://github.com/jpe-ansible/ansible-cicd/commit/a303b0e0e46101c4a35110a97311955e834ba5c2))
+
 ## [0.9.4](https://github.com/jpe-ansible/ansible-cicd/compare/v0.9.3...v0.9.4) (2026-12-27)
 
 

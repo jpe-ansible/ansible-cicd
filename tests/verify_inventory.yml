@@ -169,12 +169,14 @@
   hosts: nexus_group
   gather_facts: false
   tasks:
-    - name: Require packages from upstream and logs over the standard frontend port
+    - name: Require packages from upstream, logs over the standard frontend port and all data on the data disk
       ansible.builtin.assert:
         that:
           - not baseline_apt_cache
           - syslog_forwarder_protocol == 'udp'
           - syslog_forwarder_target_port == 517
+          - nexus_data_dir is match('/var/nexus/blobs/')
+          - nexus_blobstores | map(attribute='path') | select('match', '/') | list == []
 
 - name: Verify the values of the Git mirror
   hosts: git_mirror_group

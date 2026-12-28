@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.10.0...v0.10.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **nexus:** give the Nexus deploy play its own tag ([#48](https://github.com/jpe-ansible/ansible-cicd/issues/48)) ([d4eb8e2](https://github.com/jpe-ansible/ansible-cicd/commit/d4eb8e2b7e8790402bffa47b02b9b8a5e4437718))
+
 ## [0.10.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.9.4...v0.10.0) (2026-12-28)
 
 

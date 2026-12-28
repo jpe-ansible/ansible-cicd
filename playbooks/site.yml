@@ -127,7 +127,7 @@
   hosts: nexus_group
   become: true
   gather_facts: true
-  tags: nexus
+  tags: [nexus, nexus_deploy]
   pre_tasks:
     - name: Load the Nexus admin password
       ansible.builtin.import_tasks: tasks/nexus_secrets.yml

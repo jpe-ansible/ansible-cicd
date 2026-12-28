@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.10.1...v0.10.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** take release 0.27.0 of the CI collection ([#51](https://github.com/jpe-ansible/ansible-cicd/issues/51)) ([65a7545](https://github.com/jpe-ansible/ansible-cicd/commit/65a7545781ffa0f4ddaee80b70b1e70f72375758))
+
 ## [0.10.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.10.0...v0.10.1) (2026-12-28)
 
 

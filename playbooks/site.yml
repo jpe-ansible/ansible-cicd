@@ -82,6 +82,18 @@
   roles:
     - role: jacobpevans.ci.github_runner_arc
 
+- name: Prepare the package sources of the Nexus guest
+  hosts: nexus_group
+  become: true
+  gather_facts: false
+  tags: [baseline, nexus]
+  tasks:
+    - name: Fetch packages over HTTPS
+      ansible.builtin.replace:
+        path: /etc/apt/sources.list.d/debian.sources
+        regexp: '^(URIs:\s+)http://'
+        replace: '\1https://'
+
 - name: Configure the baseline of our containers
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:

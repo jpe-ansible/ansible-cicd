@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.10.3...v0.11.0) (2026-12-29)
+
+
+### Features
+
+* upgrade the packages of our guests with their own playbook ([#55](https://github.com/jpe-ansible/ansible-cicd/issues/55)) ([c20ff28](https://github.com/jpe-ansible/ansible-cicd/commit/c20ff285304dd4371ef70db78e81e2afb082a153))
+
 ## [0.10.3](https://github.com/jpe-ansible/ansible-cicd/compare/v0.10.2...v0.10.3) (2026-12-28)
 
 

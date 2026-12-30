@@ -110,10 +110,13 @@
     # Before the npm cache, which fetches its Node.js runtime through it.
     - role: jacobpevans.ci.raw_cache
       tags: raw_cache
+    # Clients take the PyPI and npm cache from the first cache host only.
     - role: jacobpevans.ci.devpi_server
       tags: devpi_server
+      when: inventory_hostname == (groups.apt_cacher_group | sort | first)
     - role: jacobpevans.ci.verdaccio_cache
       tags: verdaccio_cache
+      when: inventory_hostname == (groups.apt_cacher_group | sort | first)
 
 - name: Deploy the image registry
   hosts: registry_group

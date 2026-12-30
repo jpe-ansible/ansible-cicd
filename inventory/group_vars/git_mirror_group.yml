@@ -7,6 +7,10 @@ git_mirror_installations:
   - owner: JacobPEvans
     token_path: github-admin/token/git-mirror-JacobPEvans
     private_for_all: true
+# Public repositories of others that we read often.
+git_mirror_public_repositories:
+  # Splunk's .conf spec files, one tag per Splunk version.
+  - jewnix/splunk-spec-files
 git_mirror_probe_repository: JacobPEvans/docs
 
 git_mirror_bao_addr: "https://openbao.{{ hostvars['localhost'].tofu_data.domain }}"

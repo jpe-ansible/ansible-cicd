@@ -1,5 +1,5 @@
 ---
-# Routes the Semaphore service logs through the existing syslog family.
+# The container's log lines go to the port of the service logs.
 syslog_forwarder_program_names:
   - semaphore
 

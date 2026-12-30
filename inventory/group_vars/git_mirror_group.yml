@@ -1,23 +1,15 @@
 ---
-# Our GitHub accounts and the OpenBao paths that mint their read-only tokens.
-git_mirror_installations:
-  - owner: dryvist
-    token_path: github-admin/token/git-mirror-dryvist
-    private_for_all: true
-  - owner: JacobPEvans
-    token_path: github-admin/token/git-mirror-JacobPEvans
-    private_for_all: true
-# Public repositories of others that we read often.
+# Our GitHub accounts. The mirror holds their public repositories.
+git_mirror_owners: [JacobPEvans, dryvist]
+# Every sync reads these first.
 git_mirror_public_repositories:
+  - JacobPEvans/docs
   # Splunk's .conf spec files, one tag per Splunk version.
   - jewnix/splunk-spec-files
 git_mirror_probe_repository: JacobPEvans/docs
 
 git_mirror_bao_addr: "https://openbao.{{ hostvars['localhost'].tofu_data.domain }}"
 git_mirror_bao_version: "{{ openbao_client_version }}"
-git_mirror_bao_role_id: "{{ lookup('ansible.builtin.env', 'OPENBAO_APPROLE_GIT_MIRROR_ROLE_ID') }}"
-git_mirror_bao_secret_id: "{{ lookup('ansible.builtin.env', 'OPENBAO_APPROLE_GIT_MIRROR_SECRET_ID') }}"
-git_mirror_all_password: "{{ bao_apps_secrets.all_password }}"
 git_mirror_proxy_sources: "{{ hostvars['localhost'].tofu_data.ingress_hosts }}"
 # The network firewall admits only the declared sources, so the guest runs none of its own.
 git_mirror_firewall_enabled: false

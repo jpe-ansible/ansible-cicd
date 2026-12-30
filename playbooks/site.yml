@@ -200,8 +200,5 @@
   # A run that fails halfway still restarts the services whose files it changed.
   force_handlers: true
   tags: git_mirror
-  pre_tasks:
-    - name: Load the mirror's password
-      ansible.builtin.import_tasks: tasks/git_mirror_secrets.yml
   roles:
     - role: jacobpevans.ci.git_mirror

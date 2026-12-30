@@ -182,13 +182,11 @@
   hosts: git_mirror_group
   gather_facts: false
   tasks:
-    - name: Require our accounts, the published proxies and private repositories of two accounts only
+    - name: Require our accounts, the published proxies and our documentation first
       ansible.builtin.assert:
         that:
-          - >-
-            git_mirror_installations | selectattr('private_for_all') | map(attribute='owner') | list
-            == ['dryvist', 'JacobPEvans']
-          - git_mirror_installations | length == 2
+          - git_mirror_owners == ['JacobPEvans', 'dryvist']
+          - git_mirror_public_repositories | first == 'JacobPEvans/docs'
           - git_mirror_proxy_sources == ['192.0.2.30']
           - git_mirror_bao_addr == 'https://openbao.example.test'
           - git_mirror_gate_sources == ['192.0.2.0/24']

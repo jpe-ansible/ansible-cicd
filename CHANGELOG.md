@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.0...v0.11.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** take ansible.utils from its git source ([#58](https://github.com/jpe-ansible/ansible-cicd/issues/58)) ([fdac09e](https://github.com/jpe-ansible/ansible-cicd/commit/fdac09ebfbd5d80c7b32a92ef265a71921f2ee9a))
+
 ## [0.11.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.10.3...v0.11.0) (2026-12-29)
 
 

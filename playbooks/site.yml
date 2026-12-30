@@ -97,7 +97,7 @@
 - name: Configure the baseline of our containers
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: apt_cacher_group:git_mirror_group:nexus_group:registry_group
+    baseline_hosts: apt_cacher_group:docker_vms:git_mirror_group:nexus_group:registry_group
 
 - name: Deploy the package caches
   hosts: apt_cacher_group

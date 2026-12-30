@@ -155,6 +155,23 @@
           - groups.registry_group == ['registry-a']
           - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'nexus-a', 'registry-a']
 
+    - name: Require the baseline import to name exactly the loaded groups
+      ansible.builtin.assert:
+        that:
+          - baseline_hosts.split(':') | sort == expected_groups | sort
+      vars:
+        baseline_play: >-
+          {{ (lookup('ansible.builtin.file', '../playbooks/site.yml') | from_yaml
+              | selectattr('name', 'equalto', 'Configure the baseline of our containers')
+              | first) }}
+        baseline_hosts: "{{ baseline_play.vars.baseline_hosts }}"
+        expected_groups:
+          - apt_cacher_group
+          - docker_vms
+          - git_mirror_group
+          - nexus_group
+          - registry_group
+
 - name: Verify the values of a cache host
   hosts: apt_cacher_group
   gather_facts: false

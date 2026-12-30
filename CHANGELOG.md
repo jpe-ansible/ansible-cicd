@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.1...v0.11.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **package_caches:** run the PyPI and npm caches on the first cache host only ([#62](https://github.com/jpe-ansible/ansible-cicd/issues/62)) ([d924ed7](https://github.com/jpe-ansible/ansible-cicd/commit/d924ed78e68481cc27bc3133b46ed99e10f504ca))
+
 ## [0.11.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.0...v0.11.1) (2026-12-30)
 
 

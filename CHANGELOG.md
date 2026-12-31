@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.1...v0.12.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **nexus:** read the generated admin password ([#50](https://github.com/jpe-ansible/ansible-cicd/issues/50)) ([4b51672](https://github.com/jpe-ansible/ansible-cicd/commit/4b516724547df0e78773494b02561b0141ee73b4))
+
 ## [0.12.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.0...v0.12.1) (2026-12-31)
 
 

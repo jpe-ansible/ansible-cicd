@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.4](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.3...v0.12.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ansible:** read host facts in every run ([#70](https://github.com/jpe-ansible/ansible-cicd/issues/70)) ([8a70863](https://github.com/jpe-ansible/ansible-cicd/commit/8a70863fc4c9b7f14b91ae883bc2031c6290fd62))
+
 ## [0.12.3](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.2...v0.12.3) (2026-12-31)
 
 

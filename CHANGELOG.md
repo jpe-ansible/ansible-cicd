@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.2...v0.12.0) (2026-12-31)
+
+
+### Features
+
+* **git_mirror:** mirror the public repositories of all our accounts ([#61](https://github.com/jpe-ansible/ansible-cicd/issues/61)) ([f6f57af](https://github.com/jpe-ansible/ansible-cicd/commit/f6f57afafac837b62674bb1f5c73f606c963548b))
+
 ## [0.11.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.1...v0.11.2) (2026-12-30)
 
 

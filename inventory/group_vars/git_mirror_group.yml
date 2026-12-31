@@ -14,7 +14,7 @@ git_mirror_owners:
   - jpe-private
   - jpe-siem-observability
   - jpe-splunk
-# Each sync asks GitHub once per owner, and GitHub answers 60 times an hour without a login.
+# How often the mirror fetches. It asks for the lists of repositories every six hours.
 git_mirror_sync_interval: 30m
 # Every sync reads these first.
 git_mirror_public_repositories:

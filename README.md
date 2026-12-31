@@ -44,7 +44,7 @@ Semaphore runs this repository with one template per app, for example `cicd-gith
 A run reads these environment variables:
 
 - `OPENBAO_APPROLE_GITHUB_RUNNER_ROLE_ID` and `_SECRET_ID`
-- `OPENBAO_APPROLE_GIT_MIRROR_ROLE_ID` and `_SECRET_ID`, `OPENBAO_APPROLE_GIT_GATE_ROLE_ID` and `_SECRET_ID`
+- `OPENBAO_APPROLE_GIT_GATE_ROLE_ID` and `_SECRET_ID`
 - `APPS_VAULT_ROLE_ID` and `APPS_VAULT_SECRET_ID` for Nexus administration
 - `GITHUB_RUNNER_ENTERPRISE_NAME`
 - `GITHUB_RUNNER_REVIEW_ORGS`, `GITHUB_RUNNER_EXTRA_ORGS` and `OPENBAO_GITHUB_RUNNER_REGISTER_OWNERS`, each only if such pools exist

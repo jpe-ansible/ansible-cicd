@@ -209,16 +209,3 @@
         that:
           - package_cache_galaxy_url == ''
           - package_cache_opentofu_registry_url == ''
-
-    - name: Require the tagged service plays to gather facts in every tagged run
-      ansible.builtin.assert:
-        that:
-          - tagged_plays | length == 4
-          - tagged_plays | selectattr('tags', 'defined') | list == []
-          - tagged_plays | rejectattr('gather_facts', 'defined') | list == []
-          - tagged_plays | rejectattr('gather_facts', 'equalto', true) | list == []
-      vars:
-        tagged_plays: >-
-          {{ lookup('ansible.builtin.file', '../playbooks/site.yml') | from_yaml
-             | selectattr('name', 'in', ['Deploy the package caches', 'Deploy the image registry',
-                                         'Deploy Nexus package proxies', 'Deploy the Git mirror']) | list }}

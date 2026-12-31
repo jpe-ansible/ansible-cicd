@@ -99,42 +99,41 @@
   vars:
     baseline_hosts: apt_cacher_group:git_mirror_group:nexus_group:registry_group
 
-# The tags stand on the role: a tag on the play would skip the fact gathering
-# in a run that names only a tag inside the role, such as raw_cache.
 - name: Deploy the package caches
   hosts: apt_cacher_group
   become: true
   gather_facts: true
+  tags: package_caches
   roles:
     - role: jacobpevans.ci.apt_cacher_ng
-      tags: [apt_cacher_ng, package_caches]
+      tags: apt_cacher_ng
     # Before the npm cache, which fetches its Node.js runtime through it.
     - role: jacobpevans.ci.raw_cache
-      tags: [raw_cache, package_caches]
+      tags: raw_cache
     # Clients take the PyPI and npm cache from the first cache host only.
     - role: jacobpevans.ci.devpi_server
-      tags: [devpi_server, package_caches]
+      tags: devpi_server
       when: inventory_hostname == (groups.apt_cacher_group | sort | first)
     - role: jacobpevans.ci.verdaccio_cache
-      tags: [verdaccio_cache, package_caches]
+      tags: verdaccio_cache
       when: inventory_hostname == (groups.apt_cacher_group | sort | first)
 
 - name: Deploy the image registry
   hosts: registry_group
   become: true
   gather_facts: true
+  tags: registry
   roles:
     - role: jacobpevans.ci.zot_registry
-      tags: registry
 
 - name: Deploy Nexus package proxies
   hosts: nexus_group
   become: true
   gather_facts: true
+  tags: [nexus, nexus_deploy]
   pre_tasks:
     - name: Load the Nexus admin password
       ansible.builtin.import_tasks: tasks/nexus_secrets.yml
-      tags: [nexus, nexus_deploy]
     - name: Create the Nexus systemd drop-in directory
       ansible.builtin.file:
         path: /etc/systemd/system/nexus.service.d
@@ -142,7 +141,6 @@
         owner: root
         group: root
         mode: "0755"
-      tags: [nexus, nexus_deploy]
     - name: Require the blob-store mount before Nexus starts
       ansible.builtin.copy:
         dest: /etc/systemd/system/nexus.service.d/blob-store.conf
@@ -153,18 +151,16 @@
         group: root
         mode: "0644"
       notify: Reload systemd after installing the Nexus mount guard
-      tags: [nexus, nexus_deploy]
     - name: Load the Nexus mount guard before starting Nexus
       ansible.builtin.meta: flush_handlers
-      tags: [nexus, nexus_deploy]
   tasks:
     - name: Configure Nexus Repository
       ansible.builtin.include_role:
         name: cloudkrafter.nexus.nexus_oss
         apply:
           no_log: true
-          tags: [nexus, nexus_deploy]
-      tags: [nexus, nexus_deploy]
+          tags: [nexus]
+      tags: [nexus]
   handlers:
     - name: Reload systemd after installing the Nexus mount guard
       ansible.builtin.systemd_service:
@@ -203,6 +199,6 @@
   gather_facts: true
   # A run that fails halfway still restarts the services whose files it changed.
   force_handlers: true
+  tags: git_mirror
   roles:
     - role: jacobpevans.ci.git_mirror
-      tags: git_mirror

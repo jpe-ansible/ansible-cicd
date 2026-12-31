@@ -111,10 +111,13 @@
     # Before the npm cache, which fetches its Node.js runtime through it.
     - role: jacobpevans.ci.raw_cache
       tags: raw_cache
+    # Clients take the PyPI and npm cache from the first cache host only.
     - role: jacobpevans.ci.devpi_server
       tags: devpi_server
+      when: inventory_hostname == (groups.apt_cacher_group | sort | first)
     - role: jacobpevans.ci.verdaccio_cache
       tags: verdaccio_cache
+      when: inventory_hostname == (groups.apt_cacher_group | sort | first)
 
 - name: Deploy the image registry
   hosts: registry_group
@@ -198,8 +201,5 @@
   # A run that fails halfway still restarts the services whose files it changed.
   force_handlers: true
   tags: git_mirror
-  pre_tasks:
-    - name: Load the mirror's password
-      ansible.builtin.import_tasks: tasks/git_mirror_secrets.yml
   roles:
     - role: jacobpevans.ci.git_mirror

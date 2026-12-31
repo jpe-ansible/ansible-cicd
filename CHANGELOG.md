@@ -1,5 +1,47 @@
 # Changelog
 
+## [0.12.4](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.3...v0.12.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ansible:** read host facts in every run ([#70](https://github.com/jpe-ansible/ansible-cicd/issues/70)) ([8a70863](https://github.com/jpe-ansible/ansible-cicd/commit/8a70863fc4c9b7f14b91ae883bc2031c6290fd62))
+
+## [0.12.3](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.2...v0.12.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **git_mirror:** take release 0.31.0 of the CI collection ([#68](https://github.com/jpe-ansible/ansible-cicd/issues/68)) ([a9599c8](https://github.com/jpe-ansible/ansible-cicd/commit/a9599c87c9964be235fc6424442ff02a4672b05e))
+
+## [0.12.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.1...v0.12.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **nexus:** read the generated admin password ([#50](https://github.com/jpe-ansible/ansible-cicd/issues/50)) ([4b51672](https://github.com/jpe-ansible/ansible-cicd/commit/4b516724547df0e78773494b02561b0141ee73b4))
+
+## [0.12.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.0...v0.12.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **git_mirror:** take release 0.30.1 of the CI collection ([#65](https://github.com/jpe-ansible/ansible-cicd/issues/65)) ([54100d9](https://github.com/jpe-ansible/ansible-cicd/commit/54100d9571d30f9971b801916ee10722a8e5ffa4))
+
+## [0.12.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.2...v0.12.0) (2026-12-31)
+
+
+### Features
+
+* **git_mirror:** mirror the public repositories of all our accounts ([#61](https://github.com/jpe-ansible/ansible-cicd/issues/61)) ([f6f57af](https://github.com/jpe-ansible/ansible-cicd/commit/f6f57afafac837b62674bb1f5c73f606c963548b))
+
+## [0.11.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.1...v0.11.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **package_caches:** run the PyPI and npm caches on the first cache host only ([#62](https://github.com/jpe-ansible/ansible-cicd/issues/62)) ([d924ed7](https://github.com/jpe-ansible/ansible-cicd/commit/d924ed78e68481cc27bc3133b46ed99e10f504ca))
+
 ## [0.11.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.0...v0.11.1) (2026-12-30)
 
 

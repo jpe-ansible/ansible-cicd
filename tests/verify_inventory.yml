@@ -153,7 +153,21 @@
           - groups.git_mirror_group == ['mirror-a']
           - groups.nexus_group == ['nexus-a']
           - groups.registry_group == ['registry-a']
+          - groups.agent_sandbox_host | sort == ['ai-sandbox-01', 'openhands']
           - groups.lxc_containers | sort == ['cache-a', 'mirror-a', 'nexus-a', 'registry-a']
+
+    - name: Require the baseline for each of our groups, without a Docker restart on the machine that runs the jobs
+      ansible.builtin.assert:
+        that:
+          - >-
+            baseline.vars.baseline_hosts.split(':') | sort
+            == ['!agent_sandbox_host', 'apt_cacher_group', 'docker_vms', 'git_mirror_group', 'nexus_group',
+                'registry_group']
+          - hostvars['iac-platform'].plane_host == 'iac-platform'
+      vars:
+        baseline: >-
+          {{ lookup('ansible.builtin.file', '../playbooks/site.yml') | from_yaml
+             | selectattr('name', 'equalto', 'Configure the baseline of our guests') | first }}
 
 - name: Verify the values of a cache host
   hosts: apt_cacher_group

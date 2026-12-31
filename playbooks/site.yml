@@ -94,10 +94,11 @@
         regexp: '^(URIs:\s+)http://'
         replace: '\1https://'
 
-- name: Configure the baseline of our containers
+# The agent machines get theirs from ansible-agents.
+- name: Configure the baseline of our guests
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: apt_cacher_group:git_mirror_group:nexus_group:registry_group
+    baseline_hosts: apt_cacher_group:docker_vms:git_mirror_group:nexus_group:registry_group:!agent_sandbox_host
 
 - name: Deploy the package caches
   hosts: apt_cacher_group

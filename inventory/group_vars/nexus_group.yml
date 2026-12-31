@@ -1,6 +1,8 @@
 ---
 # The guest reaches its package sources only over HTTPS, not the apt cache.
 baseline_apt_cache: false
+# The backports source is HTTP, so this guest takes no package from it.
+apt_backports_packages: []
 
 # The guest reaches the log collector only over UDP and on the standard frontend port.
 syslog_forwarder_protocol: udp

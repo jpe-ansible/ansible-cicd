@@ -3,6 +3,17 @@
 # jacobpevans.ci.github_runner_arc. Names of organizations and of the enterprise
 # come from the environment of the run and stay out of this repository.
 
+# Runs the jobs of these plays, so a changed daemon file never restarts Docker there.
+plane_host: iac-platform
+
+# The k3s runners write one log file per container, more than the default number of open files.
+syslog_forwarder_imfile_inputs: >-
+  {{ [{'file': '/var/log/containers/*.log', 'tag': 'k3s-containers'}]
+     if github_runner_arc_enabled | default(false) | bool else [] }}
+syslog_forwarder_limit_nofile: 65536
+systemd_restart_policy_services:
+  - systemd-resolved
+
 # --- Pool -----------------------------------------------------------------------
 
 # Hosts of the execution plane. A runner job there would compete with the plane,

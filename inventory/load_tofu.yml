@@ -23,6 +23,8 @@
       vars:
         inventory_resolve_vm_groups:
           docker_vms: []
+          # ansible-agents covers these; the baseline here leaves them out.
+          agent_sandbox_host: [agent-sandbox]
 
     - name: Add the containers this repository works with
       ansible.builtin.include_role:

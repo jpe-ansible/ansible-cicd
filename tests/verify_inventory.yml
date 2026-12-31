@@ -220,4 +220,5 @@
       vars:
         tagged_plays: >-
           {{ lookup('ansible.builtin.file', '../playbooks/site.yml') | from_yaml
-             | selectattr('name', 'match', '^(Deploy the package caches|Deploy the image registry|Deploy Nexus package proxies|Deploy the Git mirror)$') | list }}
+             | selectattr('name', 'in', ['Deploy the package caches', 'Deploy the image registry',
+                                         'Deploy Nexus package proxies', 'Deploy the Git mirror']) | list }}

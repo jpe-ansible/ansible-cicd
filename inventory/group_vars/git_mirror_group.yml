@@ -1,6 +1,21 @@
 ---
 # Our GitHub accounts. The mirror holds their public repositories.
-git_mirror_owners: [JacobPEvans, dryvist]
+git_mirror_owners:
+  - JacobPEvans
+  - dryvist
+  - JacobPEvans-ai
+  - jpe-ai-agents
+  - jpe-ansible
+  - jpe-claude
+  - jpe-cribl
+  - jpe-nix
+  - jpe-openbao-plugin-secrets
+  - jpe-opentofu
+  - jpe-private
+  - jpe-siem-observability
+  - jpe-splunk
+# Each sync asks GitHub once per owner, and GitHub answers 60 times an hour without a login.
+git_mirror_sync_interval: 30m
 # Every sync reads these first.
 git_mirror_public_repositories:
   - JacobPEvans/docs

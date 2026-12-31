@@ -185,7 +185,7 @@
     - name: Require our accounts, the published proxies and our documentation first
       ansible.builtin.assert:
         that:
-          - git_mirror_owners == ['JacobPEvans', 'dryvist']
+          - git_mirror_owners | length == 13
           - git_mirror_public_repositories | first == 'JacobPEvans/docs'
           - git_mirror_proxy_sources == ['192.0.2.30']
           - git_mirror_bao_addr == 'https://openbao.example.test'

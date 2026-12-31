@@ -9,7 +9,7 @@ collections:
   # The roles this repository deploys.
   - name: https://github.com/jpe-ansible/ansible-collection-ci.git
     type: git
-    version: v0.27.10
+    version: v0.30.1
 
   # The Docker role those roles depend on, and the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
@@ -53,6 +53,9 @@ collections:
     version: "2.1.0"
 
   # What the collections above depend on without a version.
+  - name: https://github.com/ansible-collections/ansible.utils.git
+    type: git
+    version: "v6.1.1"
   - name: https://github.com/ansible-collections/ansible.windows.git
     type: git
     version: "3.10.0"

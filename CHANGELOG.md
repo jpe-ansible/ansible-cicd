@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.12.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.0...v0.12.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **git_mirror:** take release 0.30.1 of the CI collection ([#65](https://github.com/jpe-ansible/ansible-cicd/issues/65)) ([54100d9](https://github.com/jpe-ansible/ansible-cicd/commit/54100d9571d30f9971b801916ee10722a8e5ffa4))
+
+## [0.12.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.2...v0.12.0) (2026-12-31)
+
+
+### Features
+
+* **git_mirror:** mirror the public repositories of all our accounts ([#61](https://github.com/jpe-ansible/ansible-cicd/issues/61)) ([f6f57af](https://github.com/jpe-ansible/ansible-cicd/commit/f6f57afafac837b62674bb1f5c73f606c963548b))
+
+## [0.11.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.1...v0.11.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **package_caches:** run the PyPI and npm caches on the first cache host only ([#62](https://github.com/jpe-ansible/ansible-cicd/issues/62)) ([d924ed7](https://github.com/jpe-ansible/ansible-cicd/commit/d924ed78e68481cc27bc3133b46ed99e10f504ca))
+
+## [0.11.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.11.0...v0.11.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** take ansible.utils from its git source ([#58](https://github.com/jpe-ansible/ansible-cicd/issues/58)) ([fdac09e](https://github.com/jpe-ansible/ansible-cicd/commit/fdac09ebfbd5d80c7b32a92ef265a71921f2ee9a))
+
 ## [0.11.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.10.3...v0.11.0) (2026-12-29)
 
 

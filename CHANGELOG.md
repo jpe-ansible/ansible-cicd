@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.4...v0.13.0) (2026-12-31)
+
+
+### Features
+
+* **baseline:** cover the runner and automation machines ([#60](https://github.com/jpe-ansible/ansible-cicd/issues/60)) ([cf7df8a](https://github.com/jpe-ansible/ansible-cicd/commit/cf7df8a731af2a65940dc5f086a6978e8ccefe3a))
+
 ## [0.12.4](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.3...v0.12.4) (2026-12-31)
 
 

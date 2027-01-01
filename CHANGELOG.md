@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.14.0...v0.14.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **pr-reconcile:** get the token in a check run too ([#75](https://github.com/jpe-ansible/ansible-cicd/issues/75)) ([7eb619e](https://github.com/jpe-ansible/ansible-cicd/commit/7eb619e66ff023672ddbe249a52c5503b39b5a3d))
+
 ## [0.14.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.13.0...v0.14.0) (2027-01-01)
 
 

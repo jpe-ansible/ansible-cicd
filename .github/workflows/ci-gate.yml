@@ -60,6 +60,11 @@ jobs:
           TOFU_INVENTORY_PATH: ${{ github.workspace }}/tests/fixtures/inventory.json
         run: ansible-playbook tests/verify_inventory.yml
 
+      - name: Verify the workflow dispatch play
+        run: |
+          uv pip install --system 'pytest==9.2.0'
+          python3 -m pytest -q tests
+
   gate:
     name: Merge Gate
     needs: [ci, contracts]

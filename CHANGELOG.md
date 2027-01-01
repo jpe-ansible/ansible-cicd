@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.13.0...v0.14.0) (2027-01-01)
+
+
+### Features
+
+* **pr-reconcile:** start the pull-request reconciliation workflow from here ([#73](https://github.com/jpe-ansible/ansible-cicd/issues/73)) ([5bd36e7](https://github.com/jpe-ansible/ansible-cicd/commit/5bd36e76888347d5fc4b860c870b4cd062014479))
+
 ## [0.13.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.12.4...v0.13.0) (2026-12-31)
 
 

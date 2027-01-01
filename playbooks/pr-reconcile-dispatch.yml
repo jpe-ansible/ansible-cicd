@@ -1,7 +1,7 @@
 ---
 # Fire one GitHub workflow_dispatch for pull-request reconciliation. A
-# Semaphore schedule calls this playbook, because GitHub starts only a few of
-# the runs that a workflow's own `schedule` asks for. A run stays cheap and
+# Semaphore schedule calls this playbook, because GitHub can delay or drop runs
+# of a workflow's own `schedule` at times of high load. A run stays cheap and
 # stateless: no state on disk, one minted token, one GitHub request. The target
 # workflow owns what the reconciliation does; this playbook only starts it.
 #

@@ -25,6 +25,8 @@ Three tags act only when a run names them:
 - `playbooks/site.yml`: every play of the group. One app: `--tags <tag>`.
 - `playbooks/upgrade.yml`: upgrades the packages of our guests one after another and stops at the first that fails.
 - `playbooks/pr-reconcile-dispatch.yml`: starts the workflow that reconciles pull requests. Its header lists the variables it reads.
+  GitHub can delay or drop runs of a workflow's own `schedule`
+  [at times of high load](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 - `playbooks/tasks/`: gives the hosts the settings that an app needs, and no others.
 - `inventory/`: which guests belong here, and our values in `group_vars/` and `host_vars/`. The loader comes from `homelab-contracts`.
 - `requirements.yml`: the collections, one role and their versions.

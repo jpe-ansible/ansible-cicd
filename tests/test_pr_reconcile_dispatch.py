@@ -1,7 +1,6 @@
 """The PR reconcile dispatch playbook mints per run, fires one request, and masks the token.
 
-A Semaphore template in the dispatching repository calls
-playbooks/pr-reconcile-dispatch.yml every 5 minutes while enabled, so the
+A Semaphore schedule calls playbooks/pr-reconcile-dispatch.yml, so the
 playbook must read its inputs from the environment, mint a short-lived GitHub
 token through the run's own OpenBao identity, and send exactly one
 workflow_dispatch POST that accepts only a 204. These are plain YAML structure
@@ -98,6 +97,10 @@ class TokenMint(unittest.TestCase):
         )
         self.assertEqual(call["url"], "{{ pr_reconcile_bao_addr }}")
         self.assertEqual(call["token"], "{{ pr_reconcile_bao_token }}")
+
+    def test_a_check_run_mints_and_does_not_dispatch(self):
+        forced = [t["name"] for t in _all_tasks() if t.get("check_mode") is False]
+        self.assertEqual(forced, ["Mint a short-lived GitHub token through the stored permission set"])
 
     def test_the_run_identity_reads_bao_addr_and_bao_token(self):
         play_vars = _plays()[0]["vars"]

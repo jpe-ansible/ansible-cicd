@@ -1,9 +1,9 @@
 ---
 # Fire one GitHub workflow_dispatch for pull-request reconciliation. A
-# Semaphore template in the dispatching repository calls this playbook every
-# 5 minutes while enabled, so a run must stay cheap and stateless: no state on
-# disk, one minted token, one GitHub request. The target workflow owns what
-# the reconciliation does; this playbook only pulls the trigger.
+# Semaphore schedule calls this playbook, because GitHub starts only a few of
+# the runs that a workflow's own `schedule` asks for. A run stays cheap and
+# stateless: no state on disk, one minted token, one GitHub request. The target
+# workflow owns what the reconciliation does; this playbook only starts it.
 #
 # Targets come from the environment. The repository here never carries real
 # names — the examples below are placeholders only:
@@ -72,6 +72,7 @@
         data: {}
       register: pr_reconcile_mint
       changed_when: false
+      check_mode: false
       no_log: true
 
     - name: Read the minted GitHub token

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.15.0...v0.15.1) (2027-01-02)
+
+
+### Performance Improvements
+
+* **inventory:** group the scale set hosts while loading ([#82](https://github.com/jpe-ansible/ansible-cicd/issues/82)) ([00c1abc](https://github.com/jpe-ansible/ansible-cicd/commit/00c1abcc4e9223a212683dc45e47142ab4401f42))
+
 ## [0.15.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.14.3...v0.15.0) (2027-01-02)
 
 

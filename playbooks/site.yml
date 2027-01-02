@@ -74,8 +74,11 @@
         name: fs.inotify.max_user_instances
         value: "1024"
         sysctl_file: /etc/sysctl.d/60-github-runner.conf
-  roles:
-    - role: jacobpevans.ci.github_runner_arc
+  tasks:
+    # A play role validates its arguments in every run, whatever tags the run names.
+    - name: Deploy the scale sets
+      ansible.builtin.include_role:
+        name: jacobpevans.ci.github_runner_arc
 
 - name: Prepare the package sources of the Nexus guest
   hosts: nexus_group

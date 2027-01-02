@@ -36,3 +36,14 @@
           git_mirror_group: [git-mirror]
           nexus_group: [nexus]
           registry_group: [registry]
+
+    # Here and not in the play of the runners: a run limited to this group needs its hosts from the start.
+    - name: Group the hosts that run scale sets
+      ansible.builtin.add_host:
+        name: "{{ item }}"
+        groups: github_runner_arc
+      loop: >-
+        {{ groups['docker_vms'] | default([]) | map('extract', hostvars)
+           | selectattr('github_runner_arc_enabled', 'defined') | selectattr('github_runner_arc_enabled')
+           | map(attribute='inventory_hostname') }}
+      changed_when: false

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.3](https://github.com/jpe-ansible/ansible-cicd/compare/v0.15.2...v0.15.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update the actions-runner image digest ([#86](https://github.com/jpe-ansible/ansible-cicd/issues/86)) ([cf332c3](https://github.com/jpe-ansible/ansible-cicd/commit/cf332c3c638d321426c8270c072329c1bcea5df2))
+
 ## [0.15.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.15.1...v0.15.2) (2027-01-02)
 
 

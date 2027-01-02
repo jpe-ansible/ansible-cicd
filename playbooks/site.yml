@@ -47,11 +47,6 @@
       when: github_runner_arc_enabled | default(false) | bool
       no_log: true
 
-    - name: Group the hosts that run scale sets
-      ansible.builtin.group_by:
-        key: github_runner_arc
-      when: github_runner_arc_enabled | default(false) | bool
-
 # The k3s role reads every host of its play, so the scale sets have a play of their own.
 - name: Deploy the runner scale sets
   hosts: github_runner_arc

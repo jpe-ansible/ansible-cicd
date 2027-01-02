@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.3](https://github.com/jpe-ansible/ansible-cicd/compare/v0.14.2...v0.14.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **nexus:** take the release that the download server accepts ([#77](https://github.com/jpe-ansible/ansible-cicd/issues/77)) ([067f50d](https://github.com/jpe-ansible/ansible-cicd/commit/067f50df7520c5f426531ccb6efd7570a660426d))
+
 ## [0.14.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.14.1...v0.14.2) (2027-01-02)
 
 

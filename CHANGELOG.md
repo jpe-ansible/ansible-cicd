@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.4](https://github.com/jpe-ansible/ansible-cicd/compare/v0.15.3...v0.15.4) (2027-01-02)
+
+
+### Bug Fixes
+
+* **site:** check the scale set role arguments only in runs that select it ([#88](https://github.com/jpe-ansible/ansible-cicd/issues/88)) ([e122644](https://github.com/jpe-ansible/ansible-cicd/commit/e1226445e4e377d61f980506d3c931ee9c3b92a6))
+* **site:** include the scale set role so its argument check follows the tags ([e122644](https://github.com/jpe-ansible/ansible-cicd/commit/e1226445e4e377d61f980506d3c931ee9c3b92a6))
+
 ## [0.15.3](https://github.com/jpe-ansible/ansible-cicd/compare/v0.15.2...v0.15.3) (2027-01-02)
 
 

@@ -72,8 +72,11 @@
     github_runner_token_env_file: "{{ _github_runner_arc_shared_defaults.token_env_file }}"
     github_runner_apt_proxy_url: "{{ _github_runner_arc_shared_defaults.apt_proxy_url }}"
     github_runner_bao_addr: "{{ _github_runner_arc_shared_defaults.bao_addr }}"
-  roles:
-    - role: jacobpevans.ci.github_runner_arc
+  tasks:
+    # A play role validates its arguments in every run, whatever tags the run names.
+    - name: Deploy the scale sets
+      ansible.builtin.include_role:
+        name: jacobpevans.ci.github_runner_arc
 
 - name: Configure the baseline of our containers
   ansible.builtin.import_playbook: jacobpevans.platform.baseline

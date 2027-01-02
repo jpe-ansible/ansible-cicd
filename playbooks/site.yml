@@ -47,11 +47,6 @@
       when: github_runner_arc_enabled | default(false) | bool
       no_log: true
 
-    - name: Group the hosts that run scale sets
-      ansible.builtin.group_by:
-        key: github_runner_arc
-      when: github_runner_arc_enabled | default(false) | bool
-
 # The k3s role reads every host of its play, so the scale sets have a play of their own.
 - name: Deploy the runner scale sets
   hosts: github_runner_arc
@@ -72,16 +67,36 @@
     github_runner_token_env_file: "{{ _github_runner_arc_shared_defaults.token_env_file }}"
     github_runner_apt_proxy_url: "{{ _github_runner_arc_shared_defaults.apt_proxy_url }}"
     github_runner_bao_addr: "{{ _github_runner_arc_shared_defaults.bao_addr }}"
+  pre_tasks:
+    # Every pod and every test container that runs systemd takes some of root's instances.
+    - name: Allow enough file watch instances for the pods and their test containers
+      ansible.posix.sysctl:
+        name: fs.inotify.max_user_instances
+        value: "1024"
+        sysctl_file: /etc/sysctl.d/60-github-runner.conf
   tasks:
     # A play role validates its arguments in every run, whatever tags the run names.
     - name: Deploy the scale sets
       ansible.builtin.include_role:
         name: jacobpevans.ci.github_runner_arc
 
-- name: Configure the baseline of our containers
+- name: Prepare the package sources of the Nexus guest
+  hosts: nexus_group
+  become: true
+  gather_facts: false
+  tags: [baseline, nexus]
+  tasks:
+    - name: Fetch packages over HTTPS
+      ansible.builtin.replace:
+        path: /etc/apt/sources.list.d/debian.sources
+        regexp: '^(URIs:\s+)http://'
+        replace: '\1https://'
+
+# The agent machines get theirs from ansible-agents.
+- name: Configure the baseline of our guests
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: apt_cacher_group:git_mirror_group:registry_group
+    baseline_hosts: apt_cacher_group:docker_vms:git_mirror_group:nexus_group:registry_group:!agent_sandbox_host
 
 - name: Deploy the package caches
   hosts: apt_cacher_group
@@ -94,10 +109,13 @@
     # Before the npm cache, which fetches its Node.js runtime through it.
     - role: jacobpevans.ci.raw_cache
       tags: raw_cache
+    # Clients take the PyPI and npm cache from the first cache host only.
     - role: jacobpevans.ci.devpi_server
       tags: devpi_server
+      when: inventory_hostname == (groups.apt_cacher_group | sort | first)
     - role: jacobpevans.ci.verdaccio_cache
       tags: verdaccio_cache
+      when: inventory_hostname == (groups.apt_cacher_group | sort | first)
 
 - name: Deploy the image registry
   hosts: registry_group
@@ -107,6 +125,46 @@
   roles:
     - role: jacobpevans.ci.zot_registry
 
+- name: Deploy Nexus package proxies
+  hosts: nexus_group
+  become: true
+  gather_facts: true
+  tags: [nexus, nexus_deploy]
+  pre_tasks:
+    - name: Load the Nexus admin password
+      ansible.builtin.import_tasks: tasks/nexus_secrets.yml
+    - name: Create the Nexus systemd drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/nexus.service.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+    - name: Require the blob-store mount before Nexus starts
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nexus.service.d/blob-store.conf
+        content: |
+          [Unit]
+          ConditionPathIsMountPoint=/var/nexus/blobs
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload systemd after installing the Nexus mount guard
+    - name: Load the Nexus mount guard before starting Nexus
+      ansible.builtin.meta: flush_handlers
+  tasks:
+    - name: Configure Nexus Repository
+      ansible.builtin.include_role:
+        name: cloudkrafter.nexus.nexus_oss
+        apply:
+          no_log: true
+          tags: [nexus]
+      tags: [nexus]
+  handlers:
+    - name: Reload systemd after installing the Nexus mount guard
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+
 # OpenTofu runs that need the local network start on this host. The role installs
 # the tools and no credential.
 - name: Install the OpenTofu command-line tools
@@ -114,6 +172,23 @@
   become: true
   gather_facts: false
   tags: opentofu_cli
+  pre_tasks:
+    - name: Read the OpenTofu account home directory
+      ansible.builtin.setup:
+        filter: ansible_user_dir
+      become: false
+    - name: Configure the OpenTofu provider registry
+      ansible.builtin.copy:
+        dest: "{{ ansible_user_dir }}/.tofurc"
+        content: |
+          host "registry.opentofu.org" {
+            services = {
+              "providers.v1" = "{{ package_cache_opentofu_registry_url }}"
+            }
+          }
+        mode: "0600"
+      become: false
+      when: package_cache_opentofu_registry_url | length > 0
   roles:
     - role: jacobpevans.ci.opentofu_cli
 
@@ -121,9 +196,8 @@
   hosts: git_mirror_group
   become: true
   gather_facts: true
+  # A run that fails halfway still restarts the services whose files it changed.
+  force_handlers: true
   tags: git_mirror
-  pre_tasks:
-    - name: Load the mirror's password
-      ansible.builtin.import_tasks: tasks/git_mirror_secrets.yml
   roles:
     - role: jacobpevans.ci.git_mirror

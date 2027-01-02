@@ -51,12 +51,19 @@ jobs:
         run: uv pip install --system 'ansible-core>=2.16'
 
       - name: Install the pinned collections
-        run: ansible-galaxy collection install -r requirements.yml -p .ansible/collections
+        uses: JacobPEvans/.github/.github/actions/ansible-collections@v1
+        env:
+          ANSIBLE_COLLECTIONS_PATH: .ansible/collections
 
       - name: Verify the inventory the plays read
         env:
           TOFU_INVENTORY_PATH: ${{ github.workspace }}/tests/fixtures/inventory.json
         run: ansible-playbook tests/verify_inventory.yml
+
+      - name: Verify the workflow dispatch play
+        run: |
+          uv pip install --system 'pytest==9.2.0'
+          python3 -m pytest -q tests
 
   gate:
     name: Merge Gate

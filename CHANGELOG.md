@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.2](https://github.com/jpe-ansible/ansible-cicd/compare/v0.15.1...v0.15.2) (2027-01-02)
+
+
+### Performance Improvements
+
+* **deps:** pin the community collections by commit ([#84](https://github.com/jpe-ansible/ansible-cicd/issues/84)) ([fa7dfaa](https://github.com/jpe-ansible/ansible-cicd/commit/fa7dfaab2fc9cfa2dc6668a05ef0898573d27dff))
+
 ## [0.15.1](https://github.com/jpe-ansible/ansible-cicd/compare/v0.15.0...v0.15.1) (2027-01-02)
 
 

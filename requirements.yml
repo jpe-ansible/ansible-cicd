@@ -24,7 +24,7 @@ collections:
   # Sonatype Nexus Repository Community Edition.
   - name: https://github.com/CloudKrafter/nexus-ansible-collection.git
     type: git
-    version: v1.23.6
+    version: v1.23.8-rc1
 
   - name: https://github.com/ansible-collections/ansible.posix.git
     type: git

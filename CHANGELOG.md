@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/jpe-ansible/ansible-cicd/compare/v0.14.3...v0.15.0) (2027-01-02)
+
+
+### Features
+
+* **runner:** give the end-to-end tests their search token ([#57](https://github.com/jpe-ansible/ansible-cicd/issues/57)) ([22cdc0e](https://github.com/jpe-ansible/ansible-cicd/commit/22cdc0eb0479f46bace92210ba2dee379d232340))
+
 ## [0.14.3](https://github.com/jpe-ansible/ansible-cicd/compare/v0.14.2...v0.14.3) (2027-01-02)
 
 
